@@ -68,7 +68,8 @@ export function StrategyAcademy({ lang }: { lang: Lang }) {
   const videos=[
     {id:"AgeAcXkscNI",title:"كيف تبني تشكيلتك الأولى؟",detail:"شرح رسمي من قناة كلاش رويال حول بناء التشكيلة.",source:"Clash Royale"},
     {id:"OBbfsOR0XaI",title:"عدّ الإكسير ودورة البطاقات",detail:"نصائح لفهم الإكسير وتتبع بطاقات الخصم.",source:"Morten Royale"},
-    {id:"Bu1SjS0L4b8",title:"دليل بناء تشكيلة للمبتدئين",detail:"اختيار شرط الفوز وتحقيق التوازن بين الهجوم والدفاع.",source:"Ochoochogift"}
+    {id:"Bu1SjS0L4b8",title:"دليل بناء تشكيلة للمبتدئين",detail:"اختيار شرط الفوز وتحقيق التوازن بين الهجوم والدفاع.",source:"Ochoochogift"},
+    {id:"G1IYjaGURyg",title:"تعلم كلاش رويال من الصفر",detail:"شرح عربي للمبتدئين مع أفكار لتشكيلات تناسب الساحات المختلفة.",source:"elkan"}
   ];
   return <section className="section academy-feature-page strategy-academy-section">
     <PageHeading lang="ar" eyebrow="التعلّم والتدريب" icon={BookOpen} title="أكاديمية الاستراتيجيات" description="دروس عربية مختصرة تساعدك على فهم قرارات اللعب وتحسين أدائك داخل الساحة."/>
@@ -79,7 +80,7 @@ export function StrategyAcademy({ lang }: { lang: Lang }) {
       {expanded===lesson.id&&<div className="academy-lesson-body"><p>{lesson.arBody}</p><ol>{lesson.arSteps.map((step,i)=><li key={i}>{step}</li>)}</ol></div>}
     </article>)}</div>
     <div className="academy-video-heading"><div><span className="eyebrow">مكتبة المشاهدة</span><h3>فيديوهات تعليمية</h3><p>شاهد الشروحات ثم جرّب ما تعلمته في مبارياتك.</p></div></div>
-    <div className="academy-video-grid">{videos.map(video=><article className="academy-video-card" key={video.id}><div className="academy-video-frame"><iframe src={"https://www.youtube-nocookie.com/embed/"+video.id} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div><div className="academy-video-info"><h4>{video.title}</h4><p>{video.detail}</p><small>القناة: {video.source} • بعض الفيديوهات باللغة الإنجليزية؛ جرّب الترجمة التلقائية إلى العربية من إعدادات يوتيوب.</small></div></article>)}</div>
+    <div className="academy-video-grid">{videos.map(video=><article className="academy-video-card" key={video.id}><div className="academy-video-frame"><iframe src={"https://www.youtube-nocookie.com/embed/"+video.id} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div><div className="academy-video-info"><h4>{video.title}</h4><p>{video.detail}</p><small>القناة: {video.source} • بعض الفيديوهات باللغة الإنجليزية؛ يمكنك تفعيل الترجمة التلقائية إلى العربية.</small><a className="academy-video-link" href={"https://www.youtube.com/watch?v="+video.id} target="_blank" rel="noreferrer">مشاهدة الفيديو على يوتيوب ↗</a></div></article>)}</div>
   </section>;
 }
 
