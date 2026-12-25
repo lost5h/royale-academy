@@ -52,27 +52,16 @@ export const cards: Card[] = [
 ];
 
 export const sampleDecks = [
-  {
-    title: "Hog Control",
-    subtitle: "Fast cycle • Pressure",
-    cards: ["Hog Rider", "Musketeer", "Knight", "Skeleton Army", "Fireball", "The Log", "Archers", "Ice Spirit"],
-    avg: 3.0,
-    tag: "CONTROL"
-  },
-  {
-    title: "Giant Double Support",
-    subtitle: "Beatdown • Counterpush",
-    cards: ["Giant", "Mini P.E.K.K.A", "Musketeer", "Baby Dragon", "Prince", "Fireball", "Arrows", "Archers"],
-    avg: 4.0,
-    tag: "BEATDOWN"
-  },
-  {
-    title: "Mega Knight Miner",
-    subtitle: "Bridge pressure • Control",
-    cards: ["Mega Knight", "Miner", "Inferno Dragon", "Princess", "Goblin Barrel", "The Log", "Bats", "Fireball"],
-    avg: 3.5,
-    tag: "MID-LADDER"
-  }
+  { title: "Hog Control", subtitle: "Fast cycle • Pressure", cards: ["Hog Rider", "Musketeer", "Knight", "Skeleton Army", "Fireball", "The Log", "Archers", "Ice Spirit"], avg: 3.0, tag: "CONTROL" },
+  { title: "Giant Double Support", subtitle: "Beatdown • Counterpush", cards: ["Giant", "Mini P.E.K.K.A", "Musketeer", "Baby Dragon", "Prince", "Fireball", "Arrows", "Archers"], avg: 4.0, tag: "BEATDOWN" },
+  { title: "Mega Knight Miner", subtitle: "Bridge pressure • Control", cards: ["Mega Knight", "Miner", "Inferno Dragon", "Princess", "Goblin Barrel", "The Log", "Bats", "Fireball"], avg: 3.5, tag: "MID-LADDER" },
+  { title: "Log Bait", subtitle: "Bait • Spell pressure", cards: ["Goblin Barrel", "Princess", "Knight", "Inferno Tower", "Rocket", "The Log", "Goblin Gang", "Ice Spirit"], avg: 3.3, tag: "BAIT" },
+  { title: "LavaLoon", subtitle: "Air beatdown • Heavy push", cards: ["Lava Hound", "Balloon", "Mega Minion", "Minions", "Tombstone", "Fireball", "Arrows", "Skeleton Dragons"], avg: 4.0, tag: "AIR" },
+  { title: "X-Bow Siege", subtitle: "Siege • Lane control", cards: ["X-Bow", "Tesla", "Archers", "Knight", "Fireball", "The Log", "Skeletons", "Ice Spirit"], avg: 3.0, tag: "SIEGE" },
+  { title: "Royal Giant Control", subtitle: "Control • Counterpush", cards: ["Royal Giant", "Fisherman", "Hunter", "Phoenix", "Fireball", "The Log", "Skeletons", "Electro Spirit"], avg: 3.1, tag: "CONTROL" },
+  { title: "Graveyard Control", subtitle: "Control • Defensive pressure", cards: ["Graveyard", "Poison", "Baby Dragon", "Knight", "Tombstone", "Ice Wizard", "Tornado", "Barbarian Barrel"], avg: 3.4, tag: "CONTROL" },
+  { title: "Miner Wall Breakers", subtitle: "Fast pressure • Split threats", cards: ["Miner", "Wall Breakers", "Bomb Tower", "Magic Archer", "Knight", "The Log", "Poison", "Bats"], avg: 3.0, tag: "CYCLE" },
+  { title: "Golem Beatdown", subtitle: "Heavy beatdown • Support", cards: ["Golem", "Night Witch", "Baby Dragon", "Lumberjack", "Tornado", "Lightning", "Mega Minion", "Barbarian Barrel"], avg: 4.3, tag: "BEATDOWN" }
 ];
 
 
