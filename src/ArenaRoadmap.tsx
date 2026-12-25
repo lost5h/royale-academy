@@ -96,7 +96,13 @@ export default function ArenaRoadmap({ lang }: ArenaRoadmapProps) {
               min="0"
               max="14000"
               value={trophyInput}
-              onChange={event => setTrophyInput(event.target.value)}
+              onChange={event => {
+                const nextValue = event.target.value;
+                const nextTrophies = Math.max(0, Math.min(14000, Number(nextValue) || 0));
+                const nextArena = arenas.reduce((current, arena) => nextTrophies >= arena.trophies ? arena.number : current, 1);
+                setTrophyInput(nextValue);
+                setSelectedNumber(nextArena);
+              }}
               inputMode="numeric"
             />
           </div>
