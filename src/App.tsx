@@ -10,6 +10,7 @@ import { cards, sampleDecks } from "./data";
 import PlayerProfile from "./PlayerProfile";
 import BattleAnalyzer from "./BattleAnalyzer";
 import MatchupSimulator from "./MatchupSimulator";
+import { MetaIntelligence, StrategyAcademy, EvolutionAdvisor, DeckMatchupChecker } from "./AcademyFeatures";
 
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -204,7 +205,11 @@ function App() {
       "/deck-builder": "builder",
       "/player": "tools",
       "/battle-analyzer": "battle-analyzer",
-      "/matchup-simulator": "matchup-simulator"
+      "/matchup-simulator": "matchup-simulator",
+      "/meta-intelligence": "meta-intelligence",
+      "/strategy-academy": "strategy-academy",
+      "/evolution-advisor": "evolution-advisor",
+      "/deck-matchup-checker": "deck-matchup-checker"
     };
     const normalizedPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
     return routes[normalizedPath] || "home";
@@ -216,7 +221,11 @@ function App() {
     const routes: Record<string, string> = {
       home: "/", guide: "/guide", decks: "/decks", cards: "/cards", builder: "/deck-builder",
       tools: "/player", "battle-analyzer": "/battle-analyzer",
-      "matchup-simulator": "/matchup-simulator"
+      "matchup-simulator": "/matchup-simulator",
+      "meta-intelligence": "/meta-intelligence",
+      "strategy-academy": "/strategy-academy",
+      "evolution-advisor": "/evolution-advisor",
+      "deck-matchup-checker": "/deck-matchup-checker"
     };
     const path = routes[page] || "/";
     if (window.location.pathname !== path) window.history.pushState({}, "", path);
@@ -235,17 +244,28 @@ function App() {
       const pages: Record<string, string> = {
         home: "home", arena: "guide", decks: "decks", cards: "cards",
         builder: "builder", tools: "tools", "battle-analyzer": "battle-analyzer",
-        "matchup-simulator": "matchup-simulator"
+        "matchup-simulator": "matchup-simulator",
+        "meta-intelligence": "meta-intelligence",
+        "strategy-academy": "strategy-academy",
+        "evolution-advisor": "evolution-advisor",
+        "deck-matchup-checker": "deck-matchup-checker"
       };
       if (!pages[id]) return;
       event.preventDefault();
       navigateTo(pages[id]);
     };
     window.addEventListener("popstate", handlePopState);
+    const handleAcademyDeck = (event: Event) => {
+      const names = (event as CustomEvent<string[]>).detail || [];
+      setDeck(names.filter(name => cards.some(card => card.name === name)).slice(0, 8));
+      navigateTo("builder");
+    };
     document.addEventListener("click", handleNavigation);
+    window.addEventListener("academy-use-deck", handleAcademyDeck);
     return () => {
       window.removeEventListener("popstate", handlePopState);
       document.removeEventListener("click", handleNavigation);
+      window.removeEventListener("academy-use-deck", handleAcademyDeck);
     };
   }, []);
 
@@ -537,6 +557,12 @@ function App() {
               {label}
             </a>
           ))}
+          {[
+            ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"],
+            ["strategy-academy", ar ? "أكاديمية الاستراتيجيات" : "Strategy Academy"],
+            ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"],
+            ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"]
+          ].map(([page, label]) => <a key={page} href={"#" + page} onClick={() => setMobile(false)} aria-current={activePage === page ? "page" : undefined}>{label}</a>)}
         </nav>
       )}
 
@@ -598,6 +624,12 @@ function App() {
         </a>
 
         
+
+        <div className="sidebar-label">{ar ? "مركز الاستراتيجية" : "STRATEGY CENTER"}</div>
+        <a className={`sidebar-link ${activePage === "meta-intelligence" ? "active" : ""}`} href="#meta-intelligence"><Target size={18}/><span>{ar ? "ذكاء الميتا" : "Meta Intelligence"}</span></a>
+        <a className={`sidebar-link ${activePage === "strategy-academy" ? "active" : ""}`} href="#strategy-academy"><BookOpen size={18}/><span>{ar ? "أكاديمية الاستراتيجيات" : "Strategy Academy"}</span></a>
+        <a className={`sidebar-link ${activePage === "evolution-advisor" ? "active" : ""}`} href="#evolution-advisor"><Sparkles size={18}/><span>{ar ? "مستشار التطورات" : "Evolution Advisor"}</span></a>
+        <a className={`sidebar-link ${activePage === "deck-matchup-checker" ? "active" : ""}`} href="#deck-matchup-checker"><Swords size={18}/><span>{ar ? "فاحص المواجهات" : "Deck Matchup Checker"}</span></a>
 
         <div className="sidebar-bottom">
           <div className="sidebar-mini-logo"><Crown size={22} /></div>
@@ -1209,6 +1241,11 @@ function App() {
   currentDeck={deck}
   savedDecks={savedDecks}
 />
+
+        <MetaIntelligence lang={lang} />
+        <StrategyAcademy lang={lang} />
+        <EvolutionAdvisor lang={lang} />
+        <DeckMatchupChecker lang={lang} currentDeck={deck} />
 
         <section className="section tools-section" id="tools">
           <div className="section-heading">
