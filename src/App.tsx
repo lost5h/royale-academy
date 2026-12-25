@@ -205,7 +205,8 @@ function App() {
       "/battle-analyzer": "battle-analyzer",
       "/matchup-simulator": "matchup-simulator"
     };
-    return routes[path.replace(/\\/$/, "") || "/"] || "home";
+    const normalizedPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+    return routes[normalizedPath] || "home";
   };
 
   const [activePage, setActivePage] = useState(() => pageFromPath(window.location.pathname));
