@@ -869,3 +869,133 @@ footer {
     backdrop-filter: blur(18px);
   }
 }
+
+/* =================================
+   GAMING DASHBOARD SIDEBAR
+================================= */
+
+.dashboard-sidebar {
+  position: fixed;
+  z-index: 15;
+  top: 78px;
+  bottom: 0;
+  left: 0;
+  width: 225px;
+  padding: 28px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: rgba(15, 11, 27, .96);
+  border-right: 1px solid rgba(190, 157, 255, .14);
+  backdrop-filter: blur(20px);
+}
+
+.sidebar-label {
+  color: #796991;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin: 12px 10px 7px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  border-radius: 9px;
+  color: #a99bbf;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.sidebar-link span {
+  width: 21px;
+  text-align: center;
+  font-size: 18px;
+  color: #a77bff;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  color: #f4eaff;
+  background: linear-gradient(100deg, rgba(167, 123, 255, .2), rgba(167, 123, 255, .04));
+  box-shadow: inset 3px 0 #a77bff;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-mini-logo {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #a77bff, #6339b5);
+  color: white;
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.sidebar-bottom strong {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.sidebar-bottom small {
+  color: #927bb8;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.desktop-nav {
+  display: none;
+}
+
+.app:not(.rtl) main,
+.app:not(.rtl) > footer {
+  margin-left: 225px;
+}
+
+.app.rtl .dashboard-sidebar {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid rgba(190, 157, 255, .14);
+}
+
+.app.rtl .sidebar-link:hover,
+.app.rtl .sidebar-link.active {
+  box-shadow: inset -3px 0 #a77bff;
+}
+
+.app.rtl main,
+.app.rtl > footer {
+  margin-right: 225px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-sidebar {
+    display: none;
+  }
+
+  .app:not(.rtl) main,
+  .app:not(.rtl) > footer,
+  .app.rtl main,
+  .app.rtl > footer {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+}
