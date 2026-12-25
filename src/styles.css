@@ -3488,3 +3488,51 @@ footer {
     font-size: 18px;
   }
 }
+
+
+/* =========================================
+   ROYALE ACADEMY - INDEPENDENT PAGE ROUTING
+   ========================================= */
+.app[data-page] main > * {
+  display: none !important;
+}
+
+.app[data-page="home"] main > #home,
+.app[data-page="home"] main > #arena,
+.app[data-page="home"] main > .closing-banner,
+.app[data-page="decks"] main > #decks,
+.app[data-page="cards"] main > #cards,
+.app[data-page="builder"] main > #builder,
+.app[data-page="builder"] main > .deck-strategy-panel,
+.app[data-page="tools"] main > #tools,
+.app[data-page="battle-analyzer"] main > .battle-analyzer-section,
+.app[data-page="matchup-simulator"] main > .matchup-section {
+  display: block !important;
+}
+
+.app[data-page] main {
+  min-height: calc(100vh - 180px);
+}
+
+.app[data-page] main > section,
+.app[data-page] main > .dashboard-home,
+.app[data-page] main > .closing-banner {
+  animation: academy-page-enter .28s ease both;
+}
+
+@keyframes academy-page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app[data-page] .dashboard-sidebar .sidebar-link.active {
+  background: linear-gradient(100deg, rgba(142, 102, 255, .2), rgba(142, 102, 255, .06));
+  border-color: rgba(176, 145, 255, .3);
+  color: #e6d8ff;
+}
+
+@media (max-width: 900px) {
+  .app[data-page] main {
+    min-height: calc(100vh - 130px);
+  }
+}
