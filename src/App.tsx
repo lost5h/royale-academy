@@ -679,38 +679,38 @@ function App() {
             <div className="dashboard-quick-panel">
               <div className="dashboard-panel-heading">
                 <div>
-                  <span>{ar ? "ابدأ من هنا" : "GET STARTED"}</span>
-                  <h3>{ar ? "الوصول السريع" : "Quick Access"}</h3>
+                  <span>{ar ? "القوائم الرئيسية" : "MAIN MENU"}</span>
+                  <h3>{ar ? "تصفح أقسام الأكاديمية" : "Explore Academy Sections"}</h3>
                 </div>
                 <Zap size={20} />
               </div>
 
-              <div className="dashboard-quick-grid kingdom-portals">
-                <a href="#decks" className="dashboard-quick-link kingdom-portal portal-decks">
+              <div className="dashboard-quick-grid kingdom-menu-list">
+                <a href="#decks" className="dashboard-quick-link kingdom-menu-item portal-decks">
                   <span><Swords size={21} /></span>
                   <strong>{ar ? "مختبر التشكيلات" : "Deck Lab"}</strong>
                   <small>{ar ? "ابنِ تشكيلتك وطوّرها" : "Build, refine and save decks"}</small>
                   <i>{ar ? "ادخل المختبر" : "ENTER LAB"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#strategy-academy" className="dashboard-quick-link kingdom-portal portal-academy">
+                <a href="#strategy-academy" className="dashboard-quick-link kingdom-menu-item portal-academy">
                   <span><BookOpen size={21} /></span>
                   <strong>{ar ? "الأكاديمية" : "Academy"}</strong>
                   <small>{ar ? "تعلم أسرار اللعب" : "Master tactics and timing"}</small>
                   <i>{ar ? "ابدأ التعلم" : "START LEARNING"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#arena-roadmap" className="dashboard-quick-link kingdom-portal portal-arenas">
+                <a href="#arena-roadmap" className="dashboard-quick-link kingdom-menu-item portal-arenas">
                   <span><Shield size={21} /></span>
                   <strong>{ar ? "عالم الساحات" : "Arena World"}</strong>
                   <small>{ar ? "استكشف طريق الكؤوس" : "Explore the trophy road"}</small>
                   <i>{ar ? "استكشف الساحات" : "EXPLORE ARENAS"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#cards" className="dashboard-quick-link kingdom-portal portal-cards">
+                <a href="#cards" className="dashboard-quick-link kingdom-menu-item portal-cards">
                   <span><Star size={21} /></span>
                   <strong>{ar ? "موسوعة البطاقات" : "Card Codex"}</strong>
                   <small>{ar ? "اكتشف قدرات البطاقات" : "Discover every card"}</small>
                   <i>{ar ? "افتح الموسوعة" : "OPEN CODEX"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#battle-analyzer" className="dashboard-quick-link kingdom-portal portal-battle">
+                <a href="#battle-analyzer" className="dashboard-quick-link kingdom-menu-item portal-battle">
                   <span><Trophy size={21} /></span>
                   <strong>{ar ? "مركز المعارك" : "Battle Hub"}</strong>
                   <small>{ar ? "حلل وواجه وتدرّب" : "Analyze, match and improve"}</small>
