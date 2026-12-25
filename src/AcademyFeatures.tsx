@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { BookOpen, Crown, Shield, Sparkles, Swords, Target, Zap, ChevronDown, CheckCircle2, AlertTriangle } from "lucide-react";
 import { cards, sampleDecks, type Card } from "./data";
+import CardImage from "./CardImage";
 
 type Lang = "ar" | "en";
 const copyText = (lang: Lang, ar: string, en: string) => lang === "ar" ? ar : en;
@@ -51,7 +52,7 @@ export function MetaIntelligence({ lang }: { lang: Lang }) {
     <div className="academy-feature-grid">{visible.map((item,index)=><article className="academy-feature-card" key={item.title}>
       <div className="academy-card-top"><span className="academy-card-number">{String(index+1).padStart(2,"0")}</span><span className="academy-tag">{lang==="ar"?labels[item.style]:item.style}</span></div>
       <h3>{lang==="ar"?item.arTitle:item.title}</h3><p className="academy-muted">{lang==="ar"?item.arSubtitle:item.subtitle}</p>
-      <div className="academy-mini-cards">{item.cards.map(name=><span key={name}>{cards.find(c=>c.name===name)?.emoji||"🃏"} {lang==="ar"?cards.find(c=>c.name===name)?.ar||name:name}</span>)}</div>
+      <div className="academy-mini-cards">{item.cards.map(name=><span className="academy-card-chip" key={name}><CardImage name={name} className="academy-card-image" /><span>{lang==="ar"?cards.find(c=>c.name===name)?.ar||name:name}</span></span>)}</div>
       <p>{lang==="ar"?item.arFocus:item.focus}</p>
       <div className="academy-deck-card-footer"><span>{copyText(lang,"٨ بطاقات كاملة","8 cards complete")}</span><button className="academy-inline-action" onClick={()=>window.dispatchEvent(new CustomEvent("academy-use-deck",{detail:item.cards}))}>{copyText(lang,"استخدم التشكيلة كاملة","Load full deck")} →</button></div>
     </article>)}</div>

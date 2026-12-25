@@ -4487,3 +4487,41 @@ textarea:focus-visible, select:focus-visible {
 
 .academy-video-link { display: inline-block; margin-top: 9px; color: #c6a8ff; font-size: 10px; font-weight: 800; text-decoration: none; }
 .academy-video-link:hover { color: #eadfff; text-decoration: underline; }
+
+
+/* Official Clash Royale card artwork */
+.card-image-fallback {
+  display: grid;
+  place-items: center;
+  color: #c8b4ff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  background: linear-gradient(145deg, #35285b, #171d34);
+  border-radius: 8px;
+}
+.vault-card-image { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 7px 7px #0007); transition: transform .2s ease; }
+.vault-card:hover .vault-card-image { transform: scale(1.08); }
+.game-card-image { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 5px 5px #0007); }
+.deck-card-image { width: 100%; height: 100%; object-fit: contain; }
+.selected-card-image { width: 100%; height: 100%; object-fit: contain; }
+.selected-card-art { width: 100%; height: 44px; display: grid; place-items: center; overflow: hidden; }
+.modal-card-image { width: 112px; height: 132px; object-fit: contain; filter: drop-shadow(0 10px 12px #0008); }
+.hero-knight-image { width: 150px; height: 170px; object-fit: contain; filter: drop-shadow(0 12px 12px #0008); }
+.dashboard-recent-card-image { width: 35px; height: 39px; object-fit: contain; }
+.academy-card-chip { display: inline-flex; align-items: center; gap: 6px; }
+.academy-card-image { width: 28px; height: 32px; object-fit: contain; }
+.academy-card-chip > span:last-child { line-height: 1.3; }
+
+
+.matchup-card-preview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 13px 0 4px; }
+.matchup-card-preview-item { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 3px; border: 1px solid rgba(185,151,255,.14); border-radius: 8px; background: rgba(10,15,29,.42); }
+.matchup-card-preview-image { width: 42px; height: 48px; object-fit: contain; }
+.matchup-card-preview-item small { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: #a99fbd; font-size: 8px; }
+.analyzer-card-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.analyzer-card-image { width: 34px; height: 38px; object-fit: contain; flex: 0 0 auto; }
+@media (max-width: 560px) { .matchup-card-preview { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.game-card-emoji { width: 100%; height: 54px; display: grid; place-items: center; overflow: hidden; }
+.game-card-image { width: 52px; height: 54px; object-fit: contain; }
+.academy-mini-cards .academy-card-chip > span:last-child { padding: 0; border: 0; background: transparent; }

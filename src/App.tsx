@@ -11,6 +11,7 @@ import PlayerProfile from "./PlayerProfile";
 import BattleAnalyzer from "./BattleAnalyzer";
 import MatchupSimulator from "./MatchupSimulator";
 import { MetaIntelligence, StrategyAcademy, EvolutionAdvisor, DeckMatchupChecker } from "./AcademyFeatures";
+import CardImage from "./CardImage";
 
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -789,7 +790,7 @@ function App() {
                       <span className="dashboard-recent-emojis">
                         {item.cards.slice(0, 4).map(name => (
                           <span key={name}>
-                            {cards.find(card => card.name === name)?.emoji || "🃏"}
+                            <CardImage name={name} className="dashboard-recent-card-image" />
                           </span>
                         ))}
                       </span>
@@ -871,7 +872,7 @@ function App() {
                   <div className="deck-emojis">
                     {item.cards.slice(0, 4).map(name => (
                       <span key={name}>
-                        {cards.find(card => card.name === name)?.emoji || "✨"}
+                        <CardImage name={name} className="deck-card-image" />
                       </span>
                     ))}
                   </div>
@@ -962,7 +963,7 @@ function App() {
                     </span>
 
                     <span className="vault-card-art">
-                      <span>{card.emoji}</span>
+                      <CardImage name={card.name} className="vault-card-image" />
                     </span>
 
                     <span className="vault-card-title">
@@ -1030,7 +1031,7 @@ function App() {
                     onClick={() => addCard(card.name)}
                     disabled={!deck.includes(card.name) && deck.length >= 8}
                   >
-                    <span className="game-card-emoji">{card.emoji}</span>
+                    <span className="game-card-emoji"><CardImage name={card.name} className="game-card-image" /></span>
                     <span className="game-card-name">{ar ? card.ar : card.name}</span>
                     <span className="game-card-meta">
                       <span className="elixir-dot">{card.elixir}</span>
@@ -1070,7 +1071,7 @@ function App() {
                     <div className={`selected-slot ${card ? "filled" : ""}`} key={index}>
                       {card ? (
                         <>
-                          <span>{card.emoji}</span>
+                          <span className="selected-card-art"><CardImage name={card.name} className="selected-card-image" /></span>
                           <small>{ar ? card.ar : card.name}</small>
                           <button
                             aria-label="Remove card"
@@ -1457,7 +1458,7 @@ function App() {
               <X />
             </button>
 
-            <div className="modal-card-emoji">{selectedCard.emoji}</div>
+            <div className="modal-card-emoji"><CardImage name={selectedCard.name} className="modal-card-image" /></div>
             <h3>{ar ? selectedCard.ar : selectedCard.name}</h3>
             <p className="modal-rarity">{selectedCard.rarity}</p>
 

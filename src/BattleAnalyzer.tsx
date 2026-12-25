@@ -1,5 +1,7 @@
 
 import { useMemo, useState } from "react";
+import { cards } from "./data";
+import CardImage from "./CardImage";
 import {
   Swords, Search, RefreshCw, Trophy, Target,
   Shield, Crown, Zap, BarChart3, Medal
@@ -290,7 +292,10 @@ function BattleAnalyzer({ lang }: Props) {
                 <div className="analyzer-card-list">
                   {analysis.topCards.map(([name, count]) => (
                     <div className="analyzer-card-item" key={name}>
-                      <span>{name}</span>
+                      <span className="analyzer-card-name">
+                        {cards.some(card => card.name === name) && <CardImage name={name} className="analyzer-card-image" />}
+                        {cards.find(card => card.name === name)?.[ar ? "ar" : "name"] || name}
+                      </span>
                       <div className="analyzer-card-bar">
                         <div
                           style={{
