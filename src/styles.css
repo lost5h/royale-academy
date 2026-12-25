@@ -1891,3 +1891,272 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   CARD LIBRARY + DECK BUILDER REDESIGN
+   ========================================= */
+
+/* Card library panel */
+.card-library-panel {
+  padding: 18px;
+  border: 1px solid rgba(157, 133, 255, .2);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(157, 133, 255, .08), transparent 35%),
+    linear-gradient(145deg, #121a30, #0d1425);
+  border-radius: 16px;
+}
+
+/* Search and filters */
+.library-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 170px auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.library-toolbar .search-box {
+  width: 100%;
+  min-width: 0;
+  border-color: rgba(157, 133, 255, .2);
+  background: #0b1222;
+}
+
+.library-toolbar select,
+.library-toolbar .filter-toggle {
+  min-width: 0;
+  height: 40px;
+  border-radius: 9px;
+}
+
+.library-toolbar select:focus,
+.library-toolbar .search-box:focus-within {
+  border-color: #9d85ff;
+  outline: none;
+}
+
+/* Compact card grid */
+.card-library-panel .card-library {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Individual cards */
+.card-library-panel .game-card-wrap .game-card {
+  min-height: 96px;
+  padding: 9px 5px 8px;
+  gap: 5px;
+  border-radius: 11px;
+  border-color: rgba(157, 133, 255, .16);
+  background: linear-gradient(145deg, #202b48, #131d32);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.card-library-panel .game-card-wrap .game-card:hover {
+  transform: translateY(-4px);
+  border-color: #9d85ff;
+  background: linear-gradient(145deg, #302b56, #19233d);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, .22);
+}
+
+.card-library-panel .game-card-emoji {
+  height: 34px;
+  font-size: 27px;
+}
+
+.card-library-panel .game-card-name {
+  font-size: 9px;
+}
+
+.card-library-panel .game-card-meta {
+  font-size: 7px;
+}
+
+.card-library-panel .elixir-dot {
+  width: 14px;
+  height: 14px;
+  font-size: 8px;
+}
+
+/* Favorite button */
+.card-library-panel .favorite-card {
+  top: 5px;
+  right: 5px;
+  width: 23px;
+  height: 23px;
+  background: rgba(8, 14, 29, .92);
+  border-color: rgba(255, 255, 255, .12);
+}
+
+.card-library-panel .favorite-card:hover {
+  color: #ff8eae;
+  border-color: #ff8eae;
+  transform: scale(1.08);
+}
+
+/* Empty state */
+.card-library-panel .empty-state {
+  padding: 35px 12px;
+  border: 1px dashed rgba(157, 133, 255, .25);
+  border-radius: 12px;
+  background: rgba(157, 133, 255, .04);
+}
+
+/* =========================================
+   DECK BUILDER
+   ========================================= */
+
+.builder-main {
+  border-color: rgba(157, 133, 255, .2);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(157, 133, 255, .06), transparent 30%),
+    #111a2d;
+}
+
+.builder-main .builder-toolbar {
+  gap: 12px;
+}
+
+.builder-main .search-box {
+  border-color: rgba(157, 133, 255, .2);
+}
+
+.builder-main .card-library {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 510px;
+  overflow-y: auto;
+  padding: 3px 5px 8px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #765fd0 #111a2d;
+}
+
+.builder-main .game-card {
+  min-height: 94px;
+  padding: 9px 5px 8px;
+  border-radius: 10px;
+  border-color: rgba(157, 133, 255, .16);
+  background: linear-gradient(145deg, #202b48, #131d32);
+}
+
+.builder-main .game-card:hover {
+  border-color: #9d85ff;
+  background: #29264a;
+}
+
+.builder-main .game-card.chosen {
+  border-color: #a68cff;
+  background: linear-gradient(145deg, #40336c, #252044);
+  box-shadow: 0 0 14px rgba(157, 133, 255, .13);
+}
+
+.builder-main .game-card-emoji {
+  height: 34px;
+  font-size: 27px;
+}
+
+.builder-main .game-card-name {
+  font-size: 9px;
+}
+
+.builder-main .game-card-meta {
+  font-size: 7px;
+}
+
+/* Selected deck panel */
+.deck-sidebar {
+  border-color: rgba(157, 133, 255, .2);
+  background: linear-gradient(145deg, #171c34, #101729);
+}
+
+.selected-slot {
+  border-color: rgba(157, 133, 255, .25);
+  background: #0d1426;
+  border-radius: 9px;
+}
+
+.selected-slot.filled {
+  border-color: #8e75e8;
+  background: linear-gradient(145deg, #30294d, #1c2038);
+}
+
+.analysis-box {
+  border-color: rgba(157, 133, 255, .3);
+  background: rgba(157, 133, 255, .07);
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .card-library-panel .card-library {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .builder-main .card-library {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .card-library-panel .card-library {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .builder-main .card-library {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-height: 440px;
+  }
+}
+
+@media (max-width: 650px) {
+  .card-library-panel {
+    padding: 12px;
+  }
+
+  .library-toolbar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .library-toolbar .search-box {
+    grid-column: 1 / -1;
+  }
+
+  .card-library-panel .card-library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .card-library-panel .game-card-wrap .game-card {
+    min-height: 91px;
+  }
+
+  .card-library-panel .game-card-emoji {
+    font-size: 25px;
+  }
+
+  .builder-main .card-library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 390px;
+  }
+
+  .builder-main .game-card {
+    min-height: 91px;
+  }
+
+  .deck-sidebar {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 390px) {
+  .card-library-panel .card-library,
+  .builder-main .card-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
