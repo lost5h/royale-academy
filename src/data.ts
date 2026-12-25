@@ -158,7 +158,7 @@ cards.push(
   { name: "Monk", ar: "الراهب", elixir: 5, rarity: "Champion", role: "Damage reflection / tank", emoji: "🥋" },
   { name: "Goblinstein", ar: "غوبلنشتاين", elixir: 5, rarity: "Champion", role: "Dual-unit pressure", emoji: "🧟" },
   { name: "Boss Bandit", ar: "زعيمة اللصوص", elixir: 6, rarity: "Champion", role: "Dash / pressure", emoji: "🥷" },
-  { name: "Barbarian King", ar: "ملك البرابرة", elixir: 7, rarity: "Champion", role: "Champion / frontline", emoji: "👑" }
+  { name: "Barbarian King", ar: "ملك البرابرة", elixir: 7, rarity: "Champion", role: "Champion / frontline", emoji: "👑" },
     // Additional Common
   { name: "Berserker", ar: "المحاربة الشرسة", elixir: 2, rarity: "Common", role: "Fast ground pressure", emoji: "⚔️" },
 
