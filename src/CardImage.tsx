@@ -78,8 +78,11 @@ function getImageKey(name: string) {
 export default function CardImage({ name, className = "" }: CardImageProps) {
   const key = getImageKey(name);
   const sources = [
-    `https://www.clashapi.xyz/images/cards/${key}.png`,
-    `https://cdn.royaleapi.com/static/img/cards-150/${key}.png`
+    `https://cdn.royaleapi.com/static/img/cards-150/${key}.png`,
+    `https://cdn.royaleapi.com/static/img/cards-150/${key}.webp`,
+    `https://cdn.royaleapi.com/static/img/cards/${key}.png`,
+    `https://cdn.jsdelivr.net/gh/RoyaleAPI/cr-api-assets@master/cards-150/${key}.png`,
+    `https://www.clashapi.xyz/images/cards/${key}.png`
   ];
   const [sourceIndex, setSourceIndex] = useState(0);
 
@@ -96,6 +99,7 @@ export default function CardImage({ name, className = "" }: CardImageProps) {
       className={className}
       src={sources[sourceIndex]}
       alt={name}
+      referrerPolicy="no-referrer"
       loading="lazy"
       decoding="async"
       onError={() => setSourceIndex(current => current + 1)}
