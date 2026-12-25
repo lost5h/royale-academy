@@ -557,3 +557,315 @@
   right: auto;
   left: 5px;
 }
+
+/* =========================================
+   ROYALE ACADEMY — GAMING PURPLE THEME
+   Design Foundation — LOST
+========================================= */
+
+:root {
+  --bg: #090713;
+  --panel: #130f22;
+  --panel2: #1b1530;
+  --line: rgba(190, 157, 255, .15);
+  --muted: #a69bbd;
+  --gold: #c5a4ff;
+  --gold2: #e0ceff;
+  --blue: #9b7cff;
+  --purple: #a77bff;
+  color: #f5f0ff;
+  background: var(--bg);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(111, 62, 190, .16), transparent 35%),
+    radial-gradient(ellipse at 90% 35%, rgba(81, 47, 145, .12), transparent 32%),
+    #090713;
+  color: #f5f0ff;
+}
+
+.app {
+  background: transparent;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: rgba(13, 10, 24, .88);
+  border-bottom: 1px solid rgba(190, 157, 255, .14);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, .2);
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #a77bff, #6339b5);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(153, 103, 255, .35);
+}
+
+.desktop-nav a,
+.mobile-nav a {
+  transition: color .2s ease;
+}
+
+.desktop-nav a:hover,
+.mobile-nav a:hover {
+  color: #c5a4ff;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(126, 76, 218, .2), transparent 40%),
+    linear-gradient(135deg, #100b1e, #17102a 55%, #0c0917);
+  border-bottom: 1px solid rgba(190, 157, 255, .1);
+}
+
+.hero-bg-orb {
+  background: #8e5be8;
+  opacity: .13;
+  filter: blur(90px);
+}
+
+.hero h1 em {
+  color: #bd9aff;
+  text-shadow: 0 0 35px rgba(166, 113, 255, .25);
+}
+
+.eyebrow {
+  color: #bd9aff;
+}
+
+.eyebrow-dot {
+  background: #a77bff;
+  box-shadow: 0 0 12px #a77bff;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #a77bff, #7044c4);
+  color: #fff;
+  border: 1px solid rgba(218, 195, 255, .28);
+  box-shadow: 0 7px 24px rgba(119, 67, 207, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(145, 91, 235, .4);
+}
+
+.btn-secondary {
+  background: rgba(167, 123, 255, .09);
+  border: 1px solid rgba(190, 157, 255, .25);
+  color: #e0ceff;
+}
+
+.btn-secondary:hover {
+  background: rgba(167, 123, 255, .17);
+  border-color: #a77bff;
+}
+
+.stat-strip,
+.feature-card,
+.deck-card,
+.card-library-panel,
+.builder-main,
+.deck-sidebar,
+.tool-panel,
+.battle-analyzer-panel {
+  background: linear-gradient(145deg, rgba(27, 21, 48, .96), rgba(16, 12, 29, .98));
+  border: 1px solid rgba(190, 157, 255, .13);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+}
+
+.feature-card,
+.deck-card,
+.tool-panel {
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.feature-card:hover,
+.deck-card:hover,
+.tool-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(176, 133, 255, .48);
+  box-shadow: 0 16px 38px rgba(90, 47, 153, .18);
+}
+
+.feature-icon,
+.tool-icon.purple {
+  background: rgba(167, 123, 255, .15);
+  color: #c5a4ff;
+  border: 1px solid rgba(190, 157, 255, .17);
+}
+
+.section-heading h2 {
+  color: #f4edff;
+}
+
+.section-heading p,
+.feature-card p,
+.deck-info p {
+  color: #a69bbd;
+}
+
+.deck-visual {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(164, 112, 255, .25), transparent 55%),
+    linear-gradient(145deg, #2a1a48, #100c20);
+}
+
+.elixir-pill,
+.elixir-dot {
+  background: #a77bff;
+  color: #170e2a;
+}
+
+.card-library-panel,
+.builder-main,
+.deck-sidebar {
+  border-radius: 17px;
+}
+
+.game-card {
+  background: linear-gradient(155deg, #292044, #151025);
+  border: 1px solid rgba(190, 157, 255, .16);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.game-card:hover {
+  border-color: #a77bff;
+  box-shadow: 0 8px 22px rgba(125, 75, 205, .2);
+}
+
+.game-card.chosen,
+.selected-slot.filled {
+  border-color: #a77bff;
+  background: linear-gradient(145deg, #38265b, #201536);
+  box-shadow: inset 0 0 0 1px rgba(167, 123, 255, .2);
+}
+
+.selected-slot {
+  background: #100c1e;
+  border-color: rgba(190, 157, 255, .2);
+}
+
+.analysis-box,
+.save-deck-box,
+.saved-decks {
+  background: rgba(167, 123, 255, .07);
+  border-color: rgba(190, 157, 255, .17);
+}
+
+.analysis-title,
+.save-deck-box h4,
+.saved-decks h4 {
+  color: #c5a4ff;
+}
+
+.search-box,
+.library-toolbar select,
+.save-deck-box input,
+.input-row input,
+.coach-panel textarea {
+  background: #0e0a19;
+  border-color: rgba(190, 157, 255, .2);
+  color: #f5f0ff;
+}
+
+.search-box:focus-within,
+.library-toolbar select:focus,
+.save-deck-box input:focus,
+.coach-panel textarea:focus {
+  border-color: #a77bff;
+  box-shadow: 0 0 0 3px rgba(167, 123, 255, .1);
+}
+
+.coach-chat {
+  background: rgba(8, 6, 16, .7);
+  border-color: rgba(190, 157, 255, .13);
+}
+
+.chat-avatar,
+.ai-message .chat-bubble {
+  background: #25183d;
+  border-color: rgba(167, 123, 255, .2);
+  color: #e4d5ff;
+}
+
+.user-message .chat-bubble {
+  background: #302044;
+  border-color: rgba(167, 123, 255, .25);
+}
+
+.coach-suggestions button {
+  background: #211633;
+  border-color: rgba(167, 123, 255, .25);
+}
+
+.coach-suggestions button:hover {
+  background: #33204f;
+  border-color: #a77bff;
+}
+
+.profile-identity,
+.analyzer-player {
+  background: linear-gradient(120deg, #2b1e46, #171127);
+  border-color: rgba(190, 157, 255, .25);
+}
+
+.profile-avatar {
+  background: linear-gradient(145deg, #8656cf, #35204e);
+  color: #f1e6ff;
+}
+
+.profile-stat-card,
+.profile-performance,
+.analyzer-stat,
+.analyzer-block {
+  background: #100c1e;
+  border-color: rgba(190, 157, 255, .14);
+}
+
+.profile-stat-card svg,
+.profile-section-title h4 svg,
+.analyzer-stat svg,
+.analyzer-block h4 svg {
+  color: #bd9aff;
+}
+
+.closing-banner {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(167, 123, 255, .2), transparent 38%),
+    linear-gradient(110deg, #211535, #120d20);
+  border-color: rgba(190, 157, 255, .3);
+}
+
+footer {
+  background: rgba(10, 7, 18, .7);
+  border-color: rgba(190, 157, 255, .13);
+}
+
+.lost-credit {
+  color: #82719e;
+  border-color: rgba(190, 157, 255, .12);
+}
+
+.card-modal {
+  background: linear-gradient(145deg, #281b40, #110d1d);
+  border-color: rgba(190, 157, 255, .35);
+}
+
+@media (max-width: 650px) {
+  .mobile-nav {
+    background: rgba(17, 12, 29, .98);
+    border-color: rgba(190, 157, 255, .2);
+    backdrop-filter: blur(18px);
+  }
+}
