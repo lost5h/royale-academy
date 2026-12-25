@@ -7,3 +7,77 @@
 @media(max-width:900px){.desktop-nav{gap:15px}.desktop-nav a{font-size:10px}.topbar{padding:0 4%}.hero{padding-left:5%;padding-right:5%}.feature-grid{grid-template-columns:repeat(2,1fr)}.builder-layout{grid-template-columns:1fr}.deck-sidebar{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.sidebar-title,.selected-grid{grid-column:1}.avg-row,.sidebar-actions,.analysis-box,.save-deck-box,.saved-decks{grid-column:2}.selected-grid{grid-row:2/5}.avg-row{align-self:end}.tools-grid{grid-template-columns:1fr 1fr}.closing-banner{margin-left:5%;margin-right:5%}}
 @media(max-width:650px){.topbar{height:66px}.desktop-nav,.top-cta{display:none}.mobile-menu{display:flex;padding:8px}.mobile-nav{display:flex;flex-direction:column;position:fixed;top:66px;left:0;right:0;background:#10192b;padding:15px 6%;z-index:19;border-bottom:1px solid var(--line);gap:15px}.mobile-nav a{font-size:12px;color:#dbe3f2}.hero{grid-template-columns:1fr;padding-top:62px;padding-bottom:30px;min-height:auto}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.eyebrow,.hero-buttons,.hero-proof{justify-content:center}.hero h1{font-size:65px;letter-spacing:-3px}.hero-art{height:330px;margin-top:10px}.hero-card{transform:scale(.87) rotate(7deg)}.card-back{transform:translate(-82px,15px) rotate(-15deg) scale(.85)}.stat-top{right:2%;top:22px}.stat-bottom{left:1%;bottom:20px}.arena-ring{width:280px;height:280px}.ring-b{width:220px;height:220px}.stat-strip{margin:0 5% 35px;padding:16px 8px}.stat-item{flex-direction:column;gap:4px;text-align:center}.stat-item strong{font-size:23px}.stat-item span{font-size:8px}.section{padding:42px 5% 48px}.section-heading{align-items:start}.section-heading h2{font-size:27px}.section-heading p{font-size:10px;max-width:310px}.section-index{display:none}.feature-grid{gap:9px}.feature-card{padding:14px;min-height:220px}.feature-card h3{font-size:13px}.feature-card p{font-size:9px}.deck-grid{grid-template-columns:1fr}.deck-visual{height:145px}.builder-layout{gap:10px}.builder-main{padding:12px}.card-library{grid-template-columns:repeat(3,1fr);gap:7px}.game-card{padding:9px 3px}.game-card-emoji{font-size:27px}.game-card-name{font-size:8px}.deck-sidebar{display:block;padding:14px}.selected-slot{height:68px}.selected-grid{margin-bottom:12px}.tools-grid{grid-template-columns:1fr}.tool-panel{padding:18px}.closing-banner{margin:0 5% 45px;padding:20px;flex-wrap:wrap;gap:12px}.closing-crown{font-size:37px}.closing-banner h2{font-size:16px}.closing-banner>div:nth-child(2){min-width:70%}.closing-banner .btn-primary{width:100%}footer{padding:25px 5%;flex-direction:column;text-align:center}.footer-links{justify-content:center}.rtl .hero h1{letter-spacing:0}.rtl .stat-item{border-left:0}.library-toolbar{align-items:stretch}.library-toolbar select,.filter-toggle{flex:1}.card-library-panel{padding:12px}.game-card-wrap .game-card{min-height:104px}.modal-actions{flex-direction:column}.coach-chat{max-height:360px;padding:10px}.chat-message{max-width:100%}.coach-input-area{flex-direction:column;align-items:stretch}.coach-input-area button{width:100%}}
 @media(max-width:380px){.brand{font-size:11px}.brand-mark{width:34px;height:34px}.lang-btn{font-size:9px}.hero h1{font-size:55px}.hero-buttons{flex-direction:column}.card-library{grid-template-columns:repeat(2,1fr)}.input-row{flex-direction:column}.input-row .btn-primary{width:100%}.library-toolbar .search-box{width:100%;flex-basis:100%}}
+
+/* Professional player profile */
+.player-profile-panel{min-width:0}
+.profile-heading{margin-bottom:15px}
+.profile-heading .eyebrow{font-size:9px;color:var(--gold)}
+.profile-heading h3{font-size:21px;margin:7px 0}
+.profile-heading p{font-size:10px;color:#91a0b9;line-height:1.7}
+.profile-search{margin-top:15px}
+.profile-search input{flex:1;width:100%;min-width:0}
+.profile-search button{display:flex;align-items:center;justify-content:center;gap:7px}
+.profile-content{margin-top:20px}
+.profile-identity{display:flex;align-items:center;gap:13px;padding:17px;background:linear-gradient(120deg,#1c2c48,#111b2e);border:1px solid #d4ad5940;border-radius:12px}
+.profile-avatar{width:54px;height:54px;min-width:54px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#80602b,#332b25);color:#f3d58c}
+.profile-identity-info{flex:1;min-width:0}
+.profile-identity-info h2{font-size:18px;margin:0 0 4px;color:#fff;overflow-wrap:anywhere}
+.profile-identity-info>span{font-size:10px;color:#a8b6ce}
+.profile-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.profile-meta span{display:flex;align-items:center;gap:4px;font-size:9px;color:#b6c2d6}
+.profile-level{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 12px;background:#090f1e;border:1px solid var(--line);border-radius:9px}
+.profile-level small{font-size:7px;color:#9ba9c1;white-space:nowrap}
+.profile-level strong{font-size:22px;color:var(--gold)}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.profile-stat-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:14px 6px;background:#0c1526;border:1px solid var(--line);border-radius:9px;text-align:center}
+.profile-stat-card svg{color:var(--gold)}
+.profile-stat-card strong{font-size:17px;color:#fff;overflow-wrap:anywhere}
+.profile-stat-card span{font-size:9px;color:#96a4bc}
+.profile-performance{margin-top:13px;padding:15px;background:#0c1526;border:1px solid var(--line);border-radius:10px}
+.performance-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.performance-top>div:first-child{display:flex;flex-direction:column;gap:5px}
+.performance-top>div:first-child span{font-size:9px;color:#a3b0c6}
+.performance-top>div:first-child strong{font-size:27px;color:#82d6a5}
+.performance-record{display:flex;flex-direction:column;gap:6px;text-align:end;font-size:9px;color:#aab8ce}
+.performance-track{height:8px;margin:13px 0;background:#29354a;border-radius:20px;overflow:hidden}
+.performance-track>div{height:100%;background:linear-gradient(90deg,#38a879,#9cdda9);border-radius:20px;transition:width .4s}
+.performance-footer{display:flex;justify-content:space-between;font-size:10px;color:#9ba9c1}
+.performance-footer strong{color:#f0cf86}
+.profile-subsection{margin-top:20px}
+.profile-section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.profile-section-title h4{display:flex;align-items:center;gap:7px;font-size:12px;color:#e7edf8;margin:0}
+.profile-section-title h4 svg{color:var(--gold)}
+.profile-section-title>span{font-size:9px;color:#91a0b9}
+.profile-current-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.profile-deck-card{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:9px 4px;background:#0c1526;border:1px solid var(--line);border-radius:8px;text-align:center}
+.profile-deck-card img{width:49px;height:55px;object-fit:contain}
+.profile-deck-card>span{font-size:30px;height:55px;display:grid;place-items:center}
+.profile-deck-card small{font-size:8px;color:#dce4f2;line-height:1.4;overflow-wrap:anywhere}
+.profile-deck-card b{font-size:8px;color:#e9c879}
+.profile-muted{font-size:10px;color:#8998b1;padding:10px 0;line-height:1.7}
+.battle-list{display:flex;flex-direction:column;gap:9px}
+.battle-row{display:flex;align-items:flex-start;gap:11px;padding:12px;background:#0c1526;border:1px solid var(--line);border-radius:9px;min-width:0}
+.battle-result{width:28px;height:28px;min-width:28px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-weight:800}
+.battle-result.win{color:#79d8a1;background:#1b563b55}
+.battle-result.loss{color:#ff9696;background:#6b292955}
+.battle-result.draw{color:#e9c879;background:#66532355}
+.battle-details{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.battle-details>strong{font-size:11px;color:#e8edf7}
+.battle-details>span{font-size:9px;color:#8494ae;line-height:1.6}
+.battle-score{font-size:10px;color:#dce4f2;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.battle-score span{color:#8b9bb5}
+.battle-cards{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.battle-cards span{padding:4px 6px;background:#1b2940;border:1px solid #35435b;border-radius:5px;font-size:8px;color:#bdc9dc}
+.spin-icon{animation:profile-spin 1s linear infinite}
+@keyframes profile-spin{to{transform:rotate(360deg)}}
+@media(max-width:650px){
+  .profile-identity{gap:9px;padding:12px}
+  .profile-avatar{width:43px;height:43px;min-width:43px}
+  .profile-identity-info h2{font-size:14px}
+  .profile-level{padding:7px}
+  .profile-level small{font-size:6px}
+  .profile-stats-grid{gap:6px}
+  .profile-stat-card{padding:11px 4px}
+  .profile-stat-card strong{font-size:15px}
+  .profile-current-deck{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
