@@ -679,14 +679,14 @@ function App() {
             <div className="dashboard-quick-panel">
               <div className="dashboard-panel-heading">
                 <div>
-                  <span>{ar ? "ابدأ من هنا" : "GET STARTED"}</span>
-                  <h3>{ar ? "الوصول السريع" : "Quick Access"}</h3>
+                  <span>{ar ? "القوائم الرئيسية" : "MAIN MENU"}</span>
+                  <h3>{ar ? "تصفح أقسام الأكاديمية" : "Explore Academy Sections"}</h3>
                 </div>
                 <Zap size={20} />
               </div>
 
-              <div className="dashboard-quick-grid kingdom-portals">
-                <a href="#decks" className="dashboard-quick-link kingdom-portal portal-decks">
+              <div className="dashboard-quick-grid kingdom-menu-list">
+                <a href="#decks" className="dashboard-quick-link kingdom-menu-item portal-decks">
                   <span><Swords size={21} /></span>
                   <strong>{ar ? "مختبر التشكيلات" : "Deck Lab"}</strong>
                   <small>{ar ? "ابنِ تشكيلتك وطوّرها" : "Build, refine and save decks"}</small>
