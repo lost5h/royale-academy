@@ -47,11 +47,11 @@ export function BattleTactics({ lang }: { lang: Lang }) {
 }
 
 export function DeckDoctor({ lang, currentDeck }: { lang: Lang; currentDeck: string[] }) {
-  const initial= currentDeck.length===8 ? currentDeck : sampleDecks[0].cards;
+  const initial= currentDeck.length>0 ? currentDeck.slice(0,8) : sampleDecks[0].cards;
   const [selected,setSelected]=useState<string[]>(initial);
   const [search,setSearch]=useState("");
   const [showPicker,setShowPicker]=useState(false);
-  useEffect(()=>{ if(currentDeck.length===8) setSelected(currentDeck); },[currentDeck]);
+  useEffect(()=>{ if(currentDeck.length>0) setSelected(currentDeck.slice(0,8)); },[currentDeck]);
   const active=selected.map(name=>cards.find(c=>c.name===name)).filter(Boolean) as Card[];
   const roles=active.map(c=>c.role.toLowerCase());
   const analysis=useMemo(()=>{
