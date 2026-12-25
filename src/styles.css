@@ -2546,3 +2546,22 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+<div className="sidebar-title">
+  <h3>{t.selected}</h3>
+  <span className="deck-progress-count">{deck.length}/8</span>
+</div>
+
+<div className="deck-progress">
+  <div
+    className="deck-progress-fill"
+    style={{ width: `${(deck.length / 8) * 100}%` }}
+  />
+</div>
+
+<div className="deck-progress-label">
+  <span>{ar ? "اكتمال التشكيلة" : "DECK COMPLETION"}</span>
+  <strong>{Math.round((deck.length / 8) * 100)}%</strong>
+</div>
+
+<div className="selected-grid">
