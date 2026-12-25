@@ -80,6 +80,36 @@ function App() {
   const [selectedCard, setSelectedCard] = useState<(typeof cards)[number] | null>(null);
   const [deckName, setDeckName] = useState("");
   const [saveMessage, setSaveMessage] = useState("");
+  const [activeSection, setActiveSection] = useState("home");
+
+useEffect(() => {
+  const sections = [
+    "home",
+    "decks",
+    "cards",
+    "builder",
+    "tools",
+    "battle-analyzer"
+  ];
+
+  const updateActiveSection = () => {
+    let current = "home";
+
+    for (const id of sections) {
+      const element = document.getElementById(id);
+      if (element && element.getBoundingClientRect().top <= 150) {
+        current = id;
+      }
+    }
+
+    setActiveSection(current);
+  };
+
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  updateActiveSection();
+
+  return () => window.removeEventListener("scroll", updateActiveSection);
+}, []);
 
   const t = copy[lang];
   const ar = lang === "ar";
@@ -157,37 +187,62 @@ function App() {
     </header>
     {mobile && <nav className="mobile-nav">{t.nav.map((label, index) => <a onClick={() => setMobile(false)} key={label} href={["#home", "#decks", "#cards", "#arena", "#tools"][index]}>{label}</a>)}</nav>}
     
+
 <aside className="dashboard-sidebar">
-  <div className="sidebar-label">{ar ? "القائمة الرئيسية" : "MAIN MENU"}</div>
+  <div className="sidebar-heading">
+    <div className="sidebar-heading-icon"><Crown size={19} /></div>
+    <div>
+      <strong>ROYale <b>ACADEMY</b></strong>
+      <small>{ar ? "مركز قيادة اللاعب" : "PLAYER COMMAND CENTER"}</small>
+    </div>
+  </div>
 
-  <a className="sidebar-link active" href="#home">
-    <span>⌂</span>{ar ? "الرئيسية" : "Dashboard"}
-  </a>
-  <a className="sidebar-link" href="#decks">
-    <span>⚔</span>{ar ? "التشكيلات" : "Deck Library"}
-  </a>
-  <a className="sidebar-link" href="#cards">
-    <span>▣</span>{ar ? "مكتبة البطاقات" : "Card Library"}
-  </a>
-  <a className="sidebar-link" href="#builder">
-    <span>✦</span>{ar ? "منشئ التشكيلات" : "Deck Builder"}
+  <div className="sidebar-label">
+    {ar ? "القائمة الرئيسية" : "MAIN MENU"}
+  </div>
+
+  <a className={`sidebar-link ${activeSection === "home" ? "active" : ""}`} href="#home">
+    <Crown size={18} />
+    <span>{ar ? "الرئيسية" : "Dashboard"}</span>
   </a>
 
-  <div className="sidebar-label">{ar ? "أدوات اللاعب" : "PLAYER TOOLS"}</div>
-
-  <a className="sidebar-link" href="#tools">
-    <span>♙</span>{ar ? "ملف اللاعب والمدرب" : "Player & AI Coach"}
+  <a className={`sidebar-link ${activeSection === "decks" ? "active" : ""}`} href="#decks">
+    <Swords size={18} />
+    <span>{ar ? "التشكيلات" : "Deck Library"}</span>
   </a>
-  <a className="sidebar-link" href="#battle-analyzer">
-    <span>◈</span>{ar ? "محلل المعارك" : "Battle Analyzer"}
+
+  <a className={`sidebar-link ${activeSection === "cards" ? "active" : ""}`} href="#cards">
+    <BookOpen size={18} />
+    <span>{ar ? "مكتبة البطاقات" : "Card Library"}</span>
+  </a>
+
+  <a className={`sidebar-link ${activeSection === "builder" ? "active" : ""}`} href="#builder">
+    <Plus size={18} />
+    <span>{ar ? "منشئ التشكيلات" : "Deck Builder"}</span>
+  </a>
+
+  <div className="sidebar-label">
+    {ar ? "أدوات اللاعب" : "PLAYER TOOLS"}
+  </div>
+
+  <a className={`sidebar-link ${activeSection === "tools" ? "active" : ""}`} href="#tools">
+    <UserRound size={18} />
+    <span>{ar ? "ملف اللاعب والمدرب" : "Player & AI Coach"}</span>
+  </a>
+
+  <a className={`sidebar-link ${activeSection === "battle-analyzer" ? "active" : ""}`} href="#battle-analyzer">
+    <Trophy size={18} />
+    <span>{ar ? "محلل المعارك" : "Battle Analyzer"}</span>
   </a>
 
   <div className="sidebar-bottom">
-    <div className="sidebar-mini-logo">♛</div>
+    <div className="sidebar-mini-logo"><Crown size={22} /></div>
     <strong>ROYALE ACADEMY</strong>
-    <small>POWERED BY LOST</small>
+    <small>DESIGNED BY LOST</small>
+    <div className="sidebar-version">STRATEGY • SKILL • VICTORY</div>
   </div>
 </aside>
+
 
 
     <main>
