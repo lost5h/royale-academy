@@ -12,6 +12,7 @@ import BattleAnalyzer from "./BattleAnalyzer";
 import MatchupSimulator from "./MatchupSimulator";
 import { MetaIntelligence, StrategyAcademy, EvolutionAdvisor, DeckMatchupChecker } from "./AcademyFeatures";
 import CardImage from "./CardImage";
+import ArenaRoadmap from "./ArenaRoadmap";
 
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -833,7 +834,7 @@ function App() {
               return (
                 <a
                   className="feature-card"
-                  href={["#decks", "#cards", "#arena", "#tools"][index]}
+                  href={["#decks", "#cards", "#arena-roadmap", "#tools"][index]}
                   key={feature[0]}
                 >
                   <div className="feature-top">
@@ -851,6 +852,8 @@ function App() {
             })}
           </div>
         </section>
+
+        <ArenaRoadmap lang={lang} />
 
         <section className="section decks-section" id="decks">
           <div className="section-heading">
