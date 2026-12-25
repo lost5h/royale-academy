@@ -75,6 +75,7 @@ export const sampleDecks = [
   }
 ];
 
+
 cards.push(
   // Common
   { name: "Electro Spirit", ar: "روح الكهرباء", elixir: 1, rarity: "Common", role: "Chain stun / cycle", emoji: "⚡" },
@@ -83,7 +84,7 @@ cards.push(
   { name: "Goblins", ar: "الغوبلن", elixir: 2, rarity: "Common", role: "Fast swarm", emoji: "👺" },
   { name: "Spear Goblins", ar: "غوبلن الرماح", elixir: 2, rarity: "Common", role: "Air / ground support", emoji: "🗡️" },
   { name: "Firecracker", ar: "مفرقعة الألعاب النارية", elixir: 3, rarity: "Common", role: "Ranged splash", emoji: "🎆" },
-  { name: "Mega Minion", ar: "الميغا مينيون", elixir: 3, rarity: "Common", role: "Air defense", emoji: "👾" },
+  { name: "Mega Minion", ar: "الميغا مينيون", elixir: 3, rarity: "Rare", role: "Air defense", emoji: "👾" },
   { name: "Minions", ar: "المينيون", elixir: 3, rarity: "Common", role: "Air swarm", emoji: "🦇" },
   { name: "Royal Delivery", ar: "الإمداد الملكي", elixir: 3, rarity: "Common", role: "Defensive spell", emoji: "📦" },
   { name: "Skeleton Barrel", ar: "برميل الهياكل العظمية", elixir: 3, rarity: "Common", role: "Air win condition", emoji: "🎈" },
@@ -128,7 +129,7 @@ cards.push(
   { name: "Cannon Cart", ar: "عربة المدفع", elixir: 5, rarity: "Epic", role: "Ranged ground support", emoji: "💣" },
   { name: "Electro Dragon", ar: "التنين الكهربائي", elixir: 5, rarity: "Epic", role: "Chain stun / air", emoji: "🐉" },
   { name: "Executioner", ar: "الجلاد", elixir: 5, rarity: "Epic", role: "Ranged splash", emoji: "🪓" },
-  { name: "Graveyard", ar: "المقبرة", elixir: 5, rarity: "Epic", role: "Spell / win condition", emoji: "⚰️" },
+  { name: "Graveyard", ar: "المقبرة", elixir: 5, rarity: "Legendary", role: "Spell / win condition", emoji: "⚰️" },
   { name: "Goblin Giant", ar: "غولم الغوبلن", elixir: 6, rarity: "Epic", role: "Win condition / tank", emoji: "👹" },
   { name: "Lightning", ar: "البرق", elixir: 6, rarity: "Epic", role: "Heavy spell", emoji: "🌩️" },
   { name: "X-Bow", ar: "القوس إكس", elixir: 6, rarity: "Epic", role: "Building / win condition", emoji: "🏹" },
@@ -145,11 +146,10 @@ cards.push(
   { name: "Mother Witch", ar: "الساحرة الأم", elixir: 4, rarity: "Legendary", role: "Curse / counter-swarm", emoji: "🧙‍♀️" },
   { name: "Night Witch", ar: "ساحرة الليل", elixir: 4, rarity: "Legendary", role: "Air / ground support", emoji: "🦇" },
   { name: "Phoenix", ar: "العنقاء", elixir: 4, rarity: "Legendary", role: "Air support / rebirth", emoji: "🔥" },
-  { name: "Graveyard", ar: "المقبرة", elixir: 5, rarity: "Epic", role: "Spell / win condition", emoji: "⚰️" },
   { name: "Ram Rider", ar: "راكبة الكبش", elixir: 5, rarity: "Legendary", role: "Win condition / control", emoji: "🐏" },
   { name: "Ronin", ar: "رونين", elixir: 5, rarity: "Legendary", role: "Ground pressure", emoji: "⚔️" },
   { name: "Sparky", ar: "سباركي", elixir: 6, rarity: "Legendary", role: "Heavy ranged damage", emoji: "🔋" },
-  { name: "Spirit Empress", ar: "إمبراطورة الأرواح", elixir: 6, rarity: "Legendary", role: "Dual-form air / ground", emoji: "👑" },
+  { name: "Spirit Empress", ar: "إمبراطورة الأرواح", elixir: 6, rarity: "Legendary", role: "Ground form: 3 elixir / Air form: 6 elixir", emoji: "👑" },
   { name: "Lava Hound", ar: "كلب الحمم", elixir: 7, rarity: "Legendary", role: "Air win condition", emoji: "🌋" },
 
   // Champions
