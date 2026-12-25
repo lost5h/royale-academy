@@ -243,6 +243,12 @@ function App() {
       const link = target?.closest("a[href^='#']") as HTMLAnchorElement | null;
       if (!link) return;
       const id = link.getAttribute("href")?.slice(1) || "";
+      if (id === "arena-roadmap") {
+        event.preventDefault();
+        window.history.replaceState(null, "", `#${id}`);
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       const pages: Record<string, string> = {
         home: "home", arena: "guide", decks: "decks", cards: "cards",
         builder: "builder", tools: "tools", "battle-analyzer": "battle-analyzer",
