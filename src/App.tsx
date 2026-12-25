@@ -692,25 +692,25 @@ function App() {
                   <small>{ar ? "ابنِ تشكيلتك وطوّرها" : "Build, refine and save decks"}</small>
                   <i>{ar ? "ادخل المختبر" : "ENTER LAB"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#strategy-academy" className="dashboard-quick-link kingdom-portal portal-academy">
+                <a href="#strategy-academy" className="dashboard-quick-link kingdom-menu-item portal-academy">
                   <span><BookOpen size={21} /></span>
                   <strong>{ar ? "الأكاديمية" : "Academy"}</strong>
                   <small>{ar ? "تعلم أسرار اللعب" : "Master tactics and timing"}</small>
                   <i>{ar ? "ابدأ التعلم" : "START LEARNING"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#arena-roadmap" className="dashboard-quick-link kingdom-portal portal-arenas">
+                <a href="#arena-roadmap" className="dashboard-quick-link kingdom-menu-item portal-arenas">
                   <span><Shield size={21} /></span>
                   <strong>{ar ? "عالم الساحات" : "Arena World"}</strong>
                   <small>{ar ? "استكشف طريق الكؤوس" : "Explore the trophy road"}</small>
                   <i>{ar ? "استكشف الساحات" : "EXPLORE ARENAS"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#cards" className="dashboard-quick-link kingdom-portal portal-cards">
+                <a href="#cards" className="dashboard-quick-link kingdom-menu-item portal-cards">
                   <span><Star size={21} /></span>
                   <strong>{ar ? "موسوعة البطاقات" : "Card Codex"}</strong>
                   <small>{ar ? "اكتشف قدرات البطاقات" : "Discover every card"}</small>
                   <i>{ar ? "افتح الموسوعة" : "OPEN CODEX"} <ChevronRight size={12} /></i>
                 </a>
-                <a href="#battle-analyzer" className="dashboard-quick-link kingdom-portal portal-battle">
+                <a href="#battle-analyzer" className="dashboard-quick-link kingdom-menu-item portal-battle">
                   <span><Trophy size={21} /></span>
                   <strong>{ar ? "مركز المعارك" : "Battle Hub"}</strong>
                   <small>{ar ? "حلل وواجه وتدرّب" : "Analyze, match and improve"}</small>
