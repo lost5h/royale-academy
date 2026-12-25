@@ -4591,3 +4591,10 @@ textarea:focus-visible, select:focus-visible {
   .arena-selected-heading h3 { font-size: 18px; }
   .arena-next-labels { flex-direction: column; gap: 5px; }
 }
+
+
+/* Keep the Arena Roadmap visible inside the Academy Guide page */
+.app[data-page="guide"] main > .arena-roadmap-section,
+.app[data-page="guide"] main > #arena-roadmap {
+  display: block !important;
+}

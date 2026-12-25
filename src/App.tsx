@@ -245,8 +245,14 @@ function App() {
       const id = link.getAttribute("href")?.slice(1) || "";
       if (id === "arena-roadmap") {
         event.preventDefault();
-        window.history.replaceState(null, "", `#${id}`);
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        navigateTo("guide");
+        window.setTimeout(() => {
+          const roadmap = document.getElementById("arena-roadmap");
+          if (roadmap) {
+            window.history.replaceState(null, "", "#arena-roadmap");
+            roadmap.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 80);
         return;
       }
       const pages: Record<string, string> = {
