@@ -4484,3 +4484,6 @@ textarea:focus-visible, select:focus-visible {
   .academy-video-grid { grid-template-columns: 1fr; }
   .sidebar-help { margin-inline: 0; }
 }
+
+.academy-video-link { display: inline-block; margin-top: 9px; color: #c6a8ff; font-size: 10px; font-weight: 800; text-decoration: none; }
+.academy-video-link:hover { color: #eadfff; text-decoration: underline; }
