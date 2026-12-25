@@ -23,7 +23,7 @@ const copy = {
 };
 const icons = [Swords, BookOpen, Shield, Sparkles];
 function App() {
- const [lang,setLang] = useState<Lang>("en");
+ const [lang,setLang] = useState<Lang>("ar");
  const [mobile,setMobile] = useState(false);
  const [query,setQuery] = useState("");
  const [deck,setDeck] = useState<string[]>([]);
@@ -81,7 +81,9 @@ function App() {
    </section>
    <section className="closing-banner"><div className="closing-crown">♛</div><div><div className="eyebrow">{t.live}</div><h2>{ar?"كل معركة فرصة للتطور.":"Every battle is a chance to improve."}</h2><p>{ar?"ابدأ ببناء تشكيلتك واكتشف أسلوب لعبك.":"Start building your deck and find your winning style."}</p></div><a className="btn-primary" href="#builder">{t.analyze}<ChevronRight size={16}/></a></section>
   </main>
-  <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><Crown size={20}/></span><span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span></a><p>{t.footer}<br/><small>{t.disclaimer}</small></p><div className="footer-links"><a href="https://developer.clashroyale.com/" target="_blank" rel="noreferrer">Developer API <ExternalLink size={12}/></a><a href="https://supercell.com/" target="_blank" rel="noreferrer">Supercell <ExternalLink size={12}/></a></div></footer>
+  <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><Crown size={20}/></span><span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span></a><p>{t.footer}<br/><small>{t.disclaimer}</small></p><div className="footer-links"><a href="https://developer.clashroyale.com/" target="_blank" rel="noreferrer">Developer API <ExternalLink size={12}/></a><a href="https://supercell.com/" target="_blank" rel="noreferrer">Supercell <ExternalLink size={12}/></a></div><div className="lost-credit">
+  © 2026 LOST. All rights reserved.
+</div></footer>
  </div>;
 }
 export default App;
