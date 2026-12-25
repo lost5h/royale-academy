@@ -302,10 +302,7 @@ scenarios.forEach((scenario,index)=>{
   const shift=(index*2+1)%scenario.options.length;
   scenario.options=[...scenario.options.slice(shift),...scenario.options.slice(0,shift)];
 });
-scenarios.forEach((scenario, index) => {
-  const shift = answerRotation[index] % scenario.options.length;
-  scenario.options = [...scenario.options.slice(shift), ...scenario.options.slice(0, shift)];
-});
+// The answer choices are already rotated above; no second rotation is needed here.
 
 export function ProTraining({ lang }: { lang: Lang }) {
   const [level,setLevel]=useState("All");
