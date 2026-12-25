@@ -30,6 +30,104 @@ const masteryNotes: Record<string, { useAr:string; useEn:string; strengthAr:stri
 
 function cardLabel(card: Card, lang: Lang) { return lang === "ar" ? card.ar : card.name; }
 
+function getCardGuidance(card: Card, lang: Lang) {
+  const role = card.role.toLowerCase();
+  let useAr = "استخدم البطاقة وفق دورها الأساسي، ونسّق توقيتها مع بقية وحداتك بدلاً من لعبها تلقائياً.";
+  let useEn = "Use the card for its primary role and coordinate its timing with your other troops instead of playing it automatically.";
+  let strengthAr = "يضيف دوراً متخصصاً يمكن أن يكمل بقية أدوار التشكيلة.";
+  let strengthEn = "Adds a specialized role that can complement the rest of the deck.";
+  let weaknessAr = "قد يفقد قيمته إذا استُخدم خارج دوره أو دون دعم مناسب.";
+  let weaknessEn = "Can lose value when used outside its role or without suitable support.";
+  let synergyCandidates = ["Knight","Musketeer","Fireball"];
+  let counterCandidates = ["Fireball","Valkyrie","Mini P.E.K.K.A"];
+
+  if (/win condition/.test(role)) {
+    useAr = "استخدمها كوسيلة أساسية للضغط على البرج. راقب إجابة الخصم المضادة، وحاول إخراجها من الدورة قبل تكرار الهجوم.";
+    useEn = "Use it as your main tower-pressure tool. Track the opponent's answer and try to draw it out of cycle before committing again.";
+    strengthAr = "توفر خطة واضحة للوصول إلى برج الخصم وفرض رد دفاعي.";
+    strengthEn = "Provides a clear route to tower damage and forces a defensive response.";
+    weaknessAr = "قد تتوقف أمام المباني أو وحدات السحب أو الدفاع المناسب.";
+    weaknessEn = "Can be stopped by buildings, pull effects or suitable defensive units.";
+    synergyCandidates = ["Knight","Musketeer","Fireball","Ice Spirit"];
+    counterCandidates = ["Cannon","Tesla","Inferno Tower","Tornado"];
+  } else if (/tank killer|heavy tank/.test(role)) {
+    useAr = "احتفظ بها للدبابات والوحدات مرتفعة الصحة، وحاول حمايتها من الحشود أو التعويذات التي تعطل ضررها.";
+    useEn = "Save it for tanks and high-health units, and protect it from swarms or spells that interrupt its damage.";
+    strengthAr = "ضرر مركز يساعد على إزالة الوحدات مرتفعة الصحة.";
+    strengthEn = "Focused damage helps remove high-health units.";
+    weaknessAr = "قد تتعطل أمام الحشود أو الوحدات التي تشغلها أو تعاكسها.";
+    weaknessEn = "Can be distracted or overwhelmed by swarms and suitable counters.";
+    synergyCandidates = ["The Log","Zap","Valkyrie","Musketeer"];
+    counterCandidates = ["Skeleton Army","Guards","Goblin Gang","The Log"];
+  } else if (/building/.test(role)) {
+    useAr = "ضعها في موقع يسحب التهديدات إلى الوسط، ولا تكشفها مبكراً إذا كان الخصم يستطيع استغلال انتهاء عمرها أو استهدافها.";
+    useEn = "Place it to pull threats toward the center. Avoid revealing it too early if the opponent can exploit its lifetime or target it.";
+    strengthAr = "تساعد على التحكم بمسار الوحدات وتخفيف الضغط عن الأبراج.";
+    strengthEn = "Helps control troop paths and reduce pressure on your towers.";
+    weaknessAr = "يمكن استهدافها بتعاويذ أو بطاقات مخصصة لمواجهة المباني.";
+    weaknessEn = "Can be targeted by spells or cards designed to counter buildings.";
+    synergyCandidates = ["Hog Rider","X-Bow","Knight","Archers"];
+    counterCandidates = ["Earthquake","Lightning","Miner","Rocket"];
+  } else if (/spell/.test(role)) {
+    useAr = "استخدمها في اللحظة التي تحقق فيها قيمة واضحة، واحتفظ بها إذا كانت إجابتك الوحيدة على تهديد مهم لدى الخصم.";
+    useEn = "Use it when it creates clear value, and preserve it if it is your only answer to an important opponent threat.";
+    strengthAr = "تمنحك تأثيراً فورياً يمكن أن يغير التبادل أو يزيل تهديداً.";
+    strengthEn = "Provides immediate impact that can swing a trade or remove a threat.";
+    weaknessAr = "قد يؤدي استخدامها بتوقيت خاطئ إلى تركك بلا رد مناسب.";
+    weaknessEn = "Poor timing can leave you without a suitable answer.";
+    synergyCandidates = ["Hog Rider","Goblin Barrel","Miner","Musketeer"];
+    counterCandidates = ["Knight","Musketeer","Miner","Goblin Gang"];
+  } else if (/air/.test(role)) {
+    useAr = "استفد من قدرتها على مهاجمة الجو، وراقب وحدات الخصم التي تستهدف الطيران أو التعويذات التي قد تصيبها.";
+    useEn = "Use its air-targeting role while tracking enemy anti-air units and spells that can hit it.";
+    strengthAr = "تضيف تغطية جوية أو ضغطاً من الجو بحسب وظيفتها.";
+    strengthEn = "Adds air coverage or aerial pressure depending on its role.";
+    weaknessAr = "قد تتأثر بوحدات الدفاع الجوي أو التعويذات المناسبة.";
+    weaknessEn = "Can be checked by anti-air troops or suitable spells.";
+    synergyCandidates = ["Lava Hound","Balloon","Baby Dragon","Arrows"];
+    counterCandidates = ["Musketeer","Archers","Fireball","Mega Minion"];
+  } else if (/swarm|splash/.test(role)) {
+    useAr = "اختر توقيتها ضد تجمعات الوحدات، وتجنب إرسالها منفردة إلى ضرر جماعي أو تعويذة جاهزة.";
+    useEn = "Time it against groups of troops and avoid sending it alone into splash damage or a ready spell.";
+    strengthAr = "تساعد على التعامل مع عدة وحدات أو فرض ضغط جماعي.";
+    strengthEn = "Helps handle groups of troops or apply multi-target pressure.";
+    weaknessAr = "قد تتأثر بالضرر الجماعي والتعاويذ أو الوحدات ذات الهجوم الواسع.";
+    weaknessEn = "Can be vulnerable to splash damage, spells or wide-area attackers.";
+    synergyCandidates = ["Knight","Miner","Giant","Freeze"];
+    counterCandidates = ["Valkyrie","Baby Dragon","Arrows","The Log"];
+  } else if (/ranged|support/.test(role)) {
+    useAr = "ضعها خلف وحدة تتحمل الضرر أو في مسافة آمنة، واستفد من مداها دون تجميعها مع وحدات أخرى.";
+    useEn = "Place it behind a durable unit or at a safe distance. Use its range without stacking it with other troops.";
+    strengthAr = "توفر دعماً من مسافة وتساعد على استمرار الهجوم أو الدفاع.";
+    strengthEn = "Provides ranged support that can sustain an attack or defense.";
+    weaknessAr = "قد تصبح هدفاً سهلاً للتعاويذ أو الضغط المباشر إذا عُزلت.";
+    weaknessEn = "Can become an easy spell or pressure target when isolated.";
+    synergyCandidates = ["Giant","Knight","Hog Rider","Tornado"];
+    counterCandidates = ["Fireball","Poison","Lightning","Miner"];
+  } else if (/cycle|spirit/.test(role)) {
+    useAr = "استخدمها لتدوير يدك أو إيقاف التهديد للحظة مناسبة، ولا تهدرها إذا كنت تحتاجها لإعادة الوصول إلى بطاقة أساسية.";
+    useEn = "Use it to cycle your hand or briefly interrupt a threat. Do not waste it if you need it to return to a key card.";
+    strengthAr = "تكلفة منخفضة تساعد على مرونة الدورة والتوقيت.";
+    strengthEn = "Low cost improves cycle flexibility and timing.";
+    weaknessAr = "قد لا تصمد طويلاً أمام الضرر أو الوحدات الثقيلة.";
+    weaknessEn = "May not last long against damage or heavy units.";
+    synergyCandidates = ["Hog Rider","Miner","X-Bow","Goblin Barrel"];
+    counterCandidates = ["The Log","Arrows","Zap","Fireball"];
+  }
+
+  const sample = sampleDecks.find(deck => deck.cards.includes(card.name));
+  const synergies = [...new Set([...(sample?.cards.filter(name => name !== card.name) || []), ...synergyCandidates])]
+    .filter(name => name !== card.name && cards.some(item => item.name === name)).slice(0,3);
+  const counters = [...new Set(counterCandidates)].filter(name => name !== card.name && cards.some(item => item.name === name)).slice(0,3);
+  return {
+    use: tx(lang,useAr,useEn),
+    strength: tx(lang,strengthAr,strengthEn),
+    weakness: tx(lang,weaknessAr,weaknessEn),
+    synergies,
+    counters
+  };
+}
+
 export function BattleTactics({ lang }: { lang: Lang }) {
   const [group,setGroup]=useState("All");
   const [open,setOpen]=useState("tank");
@@ -99,15 +197,18 @@ export function CardMastery({ lang }: { lang: Lang }) {
   const filtered=useMemo(()=>cards.filter(c=>(rarity==="All"||c.rarity===rarity)&&(c.name+" "+c.ar+" "+c.role).toLowerCase().includes(query.toLowerCase())),[query,rarity]);
   const card=cards.find(c=>c.name===selected)||filtered[0]||cards[0];
   const notes=masteryNotes[card.name];
-  const genericStrength=card.role.toLowerCase().includes("spell")?tx(lang,"تأثير مباشر ويمكنه دعم الهجوم أو الدفاع حسب توقيته.","Direct impact that can support offense or defense when timed well."):card.role.toLowerCase().includes("building")?tx(lang,"يساعد على التحكم بمسار الوحدات وإبعاد بعض شروط الفوز عن البرج.","Helps control troop paths and pull some win conditions away from towers."):tx(lang,"يقدم دوراً متخصصاً يمكن أن يكمل بقية أدوار التشكيلة عند استخدامه في التوقيت المناسب.", "Provides a specialized role that can complement the deck when timed well.");
-  const genericWeakness=card.role.toLowerCase().includes("air")?tx(lang,"قد يتأثر بالتعاويذ أو الوحدات المضادة المناسبة.","Can be vulnerable to suitable spells or counters."):tx(lang,"قد يفقد قيمته إذا استُخدم خارج دوره أو دون دعم مناسب.","Can lose value when used outside its role or without suitable support.");
-  const use=notes?(lang==="ar"?notes.useAr:notes.useEn):tx(lang,"استخدم البطاقة وفق دورها الأساسي ("+card.role+")، ونسّق توقيتها مع بقية وحداتك بدلاً من لعبها تلقائياً.","Use the card for its main role ("+card.role+") and coordinate its timing with your other troops instead of playing it automatically.");
+  const guide=getCardGuidance(card,lang);
+  const use=notes?(lang==="ar"?notes.useAr:notes.useEn):guide.use;
+  const strength=notes?(lang==="ar"?notes.strengthAr:notes.strengthEn):guide.strength;
+  const weakness=notes?(lang==="ar"?notes.weaknessAr:notes.weaknessEn):guide.weakness;
+  const synergies=notes?.synergy||guide.synergies;
+  const counters=notes?.counters||guide.counters;
   return <section className="section advanced-page card-mastery-section">
     <Heading lang={lang} eyebrow="CARD KNOWLEDGE BASE" title={tx(lang,"إتقان البطاقات","Card Mastery")} description={tx(lang,"موسوعة تفاعلية لفهم دور كل بطاقة واستخدامها وتآزرها والطرق الشائعة للتعامل معها.","An interactive encyclopedia for card roles, usage, synergies and common answers.")} icon={GraduationCap}/>
     <div className="mastery-layout"><aside className="mastery-library"><label className="advanced-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tx(lang,"ابحث باسم البطاقة أو دورها...","Search by card or role...")}/></label><select className="advanced-select" value={rarity} onChange={e=>setRarity(e.target.value)}><option value="All">{tx(lang,"كل الندرات","All rarities")}</option>{["Common","Rare","Epic","Legendary","Champion"].map(r=><option key={r}>{r}</option>)}</select><div className="mastery-card-list">{filtered.map(item=><button key={item.name} className={card.name===item.name?"selected":""} onClick={()=>setSelected(item.name)}><CardImage name={item.name}/><span><strong>{cardLabel(item,lang)}</strong><small>{tx(lang,"إكسير","Elixir")} {item.elixir} • {item.rarity}</small></span></button>)}{filtered.length===0&&<p className="advanced-empty">{tx(lang,"لا توجد بطاقات مطابقة.","No matching cards.")}</p>}</div><small className="mastery-count">{filtered.length} / {cards.length} {tx(lang,"بطاقة","cards")}</small></aside>
       <article className="mastery-detail"><div className="mastery-hero"><div className="mastery-art"><CardImage name={card.name}/></div><div><span className="eyebrow">{card.rarity.toUpperCase()} • {tx(lang,"تكلفة الإكسير","ELIXIR COST")} {card.elixir}</span><h3>{cardLabel(card,lang)}</h3><p>{card.role}</p></div></div>
-        <div className="mastery-info-grid"><section><h4><Target size={16}/>{tx(lang,"الدور الأساسي","Primary role")}</h4><p>{card.role}</p></section><section><h4><Zap size={16}/>{tx(lang,"كيفية الاستخدام","How to use")}</h4><p>{use}</p></section><section><h4><CheckCircle2 size={16}/>{tx(lang,"نقاط القوة","Strengths")}</h4><p>{notes?(lang==="ar"?notes.strengthAr:notes.strengthEn):genericStrength}</p></section><section><h4><AlertTriangle size={16}/>{tx(lang,"نقاط الضعف","Weaknesses")}</h4><p>{notes?(lang==="ar"?notes.weaknessAr:notes.weaknessEn):genericWeakness}</p></section></div>
-        <div className="mastery-relations"><div><h4>{tx(lang,"تآزرات مقترحة","Suggested synergies")}</h4><div>{(notes?.synergy||sampleDecks.find(d=>d.cards.includes(card.name))?.cards.filter(n=>n!==card.name).slice(0,3)||["Knight","Fireball","Archers"]).map(name=><button key={name} onClick={()=>setSelected(name)}><CardImage name={name}/>{cardLabel(cards.find(c=>c.name===name)!,lang)}</button>)}</div></div><div><h4>{tx(lang,"إجابات شائعة","Common answers")}</h4><div>{(notes?.counters||["Fireball","Mini P.E.K.K.A","Valkyrie"]).map(name=><button key={name} onClick={()=>setSelected(name)}><CardImage name={name}/>{cardLabel(cards.find(c=>c.name===name)!,lang)}</button>)}</div></div></div>
+        <div className="mastery-info-grid"><section><h4><Target size={16}/>{tx(lang,"الدور الأساسي","Primary role")}</h4><p>{card.role}</p></section><section><h4><Zap size={16}/>{tx(lang,"كيفية الاستخدام","How to use")}</h4><p>{use}</p></section><section><h4><CheckCircle2 size={16}/>{tx(lang,"نقاط القوة","Strengths")}</h4><p>{strength}</p></section><section><h4><AlertTriangle size={16}/>{tx(lang,"نقاط الضعف","Weaknesses")}</h4><p>{weakness}</p></section></div>
+        <div className="mastery-relations"><div><h4>{tx(lang,"تآزرات مقترحة","Suggested synergies")}</h4><div>{synergies.map(name=><button key={name} onClick={()=>setSelected(name)}><CardImage name={name}/>{cardLabel(cards.find(c=>c.name===name)!,lang)}</button>)}</div></div><div><h4>{tx(lang,"إجابات شائعة","Common answers")}</h4><div>{counters.map(name=><button key={name} onClick={()=>setSelected(name)}><CardImage name={name}/>{cardLabel(cards.find(c=>c.name===name)!,lang)}</button>)}</div></div></div>
         <p className="mastery-disclaimer">{tx(lang,"الأدوار والتآزرات أمثلة تعليمية عامة؛ تختلف النتيجة باختلاف المستويات والتوقيت والتشكيلة والموازنة الحالية.","Roles and synergies are general learning examples; outcomes vary with levels, timing, deck composition and current balance.")}</p>
       </article>
     </div>
