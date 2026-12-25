@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Crosshair, GraduationCap, HeartPulse, Lightbulb, Search, Shield, Sparkles, Swords, Target, Trophy, XCircle, Zap } from "lucide-react";
 import { cards, sampleDecks, type Card } from "./data";
 import CardImage from "./CardImage";
@@ -51,6 +51,7 @@ export function DeckDoctor({ lang, currentDeck }: { lang: Lang; currentDeck: str
   const [selected,setSelected]=useState<string[]>(initial);
   const [search,setSearch]=useState("");
   const [showPicker,setShowPicker]=useState(false);
+  useEffect(()=>{ if(currentDeck.length===8) setSelected(currentDeck); },[currentDeck]);
   const active=selected.map(name=>cards.find(c=>c.name===name)).filter(Boolean) as Card[];
   const roles=active.map(c=>c.role.toLowerCase());
   const analysis=useMemo(()=>{
