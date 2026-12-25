@@ -6,7 +6,7 @@ import {
   Heart, Info, Bookmark, BookmarkCheck
 } from "lucide-react";
 import { cards, sampleDecks } from "./data";
-
+import PlayerProfile from "./PlayerProfile";
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 type SavedDeck = { id: string; name: string; cards: string[] };
@@ -191,20 +191,150 @@ function App() {
         </div>
       </section>
 
-      <section className="section tools-section" id="tools"><div className="section-heading"><div><div className="eyebrow">PLAYER UTILITIES</div><h2>{ar ? "أدوات اللاعب" : "Tools for every player"}</h2><p>{ar ? "حلّل حسابك واطلب نصيحة استراتيجية." : "Look up your profile and get strategy guidance."}</p></div><span className="section-index">04 / PLAYER TOOLS</span></div>
-        <div className="tools-grid"><div className="tool-panel"><div className="tool-icon"><UserRound /></div><h3>{t.profileTitle}</h3><p>{t.profileSub}</p><div className="input-row"><input value={playerTag} onChange={event => setPlayerTag(event.target.value)} placeholder={t.tag} /><button className="btn-primary" onClick={lookupPlayer} disabled={playerLoading || !playerTag.trim()}>{playerLoading ? t.loading : t.lookup}</button></div>{playerError && <div className="notice error">{playerError}</div>}{player && <div className="player-result"><div className="player-name"><Crown /><strong>{player.name}</strong><span>#{player.tag}</span></div><div className="player-stats"><div><Trophy /><b>{player.trophies ?? "—"}</b><small>{t.trophies}</small></div><div><Star /><b>{player.expLevel ?? "—"}</b><small>{t.king}</small></div><div><Target /><b>{player.wins ?? "—"}</b><small>{t.wins}</small></div><div><Shield /><b>{player.losses ?? "—"}</b><small>{t.losses}</small></div></div></div>}<div className="tool-footnote">{ar ? "يتطلب مفتاح Clash Royale API في إعدادات Cloudflare." : "Requires a Clash Royale API token in Cloudflare environment variables."}</div></div>
-          <div className="tool-panel coach-panel"><div className="tool-icon purple"><WandSparkles /></div><h3>{ar ? "مدربك الذكي" : "Your AI Strategy Coach"}</h3><p>{ar ? "اسأل عن التشكيلات والبطاقات والاستراتيجيات والمواجهات." : "Ask about decks, cards, strategies and matchups."}</p><div className="coach-suggestions">{[ar ? "كيف أحسن تشكيلتي؟" : "How can I improve my deck?", ar ? "كيف أواجه ميغا نايت؟" : "How do I counter Mega Knight?", ar ? "ما أفضل استراتيجية للهجوم؟" : "What is a good attack strategy?"].map(prompt => <button key={prompt} onClick={() => askCoach(prompt)} disabled={coachLoading}>{prompt}</button>)}</div>
-            <div className="coach-chat">{coachMessages.length === 0 && <div className="coach-empty"><span>✨</span><strong>{ar ? "مرحباً بك في أكاديمية Royale!" : "Welcome to Royale Academy!"}</strong><p>{ar ? "أنا مدربك الاستراتيجي. ابدأ بسؤالي عن أي شيء في كلاش رويال." : "I'm your strategy coach. Ask me anything about Clash Royale."}</p></div>}{coachMessages.map((message, index) => <div key={index} className={`chat-message ${message.role === "user" ? "user-message" : "ai-message"}`}><div className="chat-avatar">{message.role === "user" ? "👑" : "✨"}</div><div className="chat-bubble"><small>{message.role === "user" ? (ar ? "أنت" : "You") : "Royale Coach"}</small><p>{message.content}</p></div></div>)}{coachLoading && <div className="chat-message ai-message"><div className="chat-avatar">✨</div><div className="chat-bubble"><p>{ar ? "المدرب يفكر..." : "Coach is thinking..."}</p></div></div>}</div>
-            <div className="coach-input-area"><textarea value={question} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); askCoach(); } }} placeholder={t.question} disabled={coachLoading} /><button className="btn-primary coach-submit" onClick={() => askCoach()} disabled={coachLoading || !question.trim()}>{ar ? "إرسال" : "Send"}<Sparkles size={16} /></button></div><button className="coach-clear" onClick={() => setCoachMessages([])} disabled={coachLoading || !coachMessages.length}>{ar ? "مسح المحادثة" : "Clear conversation"}</button><div className="tool-footnote">{ar ? "مدرب متخصص في Clash Royale ويستخدم Gemini AI." : "An AI coach specialized in Clash Royale using Gemini AI."}</div>
+      
+      <section className="section tools-section" id="tools">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">PLAYER UTILITIES</div>
+            <h2>{ar ? "أدوات اللاعب" : "Tools for every player"}</h2>
+            <p>{ar ? "حلّل حسابك واطلب نصيحة استراتيجية." : "Look up your profile and get strategy guidance."}</p>
+          </div>
+          <span className="section-index">04 / PLAYER TOOLS</span>
+        </div>
+
+        <div className="tools-grid">
+          <PlayerProfile lang={lang} />
+
+          <div className="tool-panel coach-panel">
+            <div className="tool-icon purple"><WandSparkles /></div>
+            <h3>{ar ? "مدربك الذكي" : "Your AI Strategy Coach"}</h3>
+            <p>{ar ? "اسأل عن التشكيلات والبطاقات والاستراتيجيات والمواجهات." : "Ask about decks, cards, strategies and matchups."}</p>
+
+            <div className="coach-suggestions">
+              {[ar ? "كيف أحسن تشكيلتي؟" : "How can I improve my deck?", ar ? "كيف أواجه ميغا نايت؟" : "How do I counter Mega Knight?", ar ? "ما أفضل استراتيجية للهجوم؟" : "What is a good attack strategy?"].map(prompt => (
+                <button key={prompt} onClick={() => askCoach(prompt)} disabled={coachLoading}>{prompt}</button>
+              ))}
+            </div>
+
+            <div className="coach-chat">
+              {coachMessages.length === 0 && (
+                <div className="coach-empty">
+                  <span>✨</span>
+                  <strong>{ar ? "مرحباً بك في أكاديمية Royale!" : "Welcome to Royale Academy!"}</strong>
+                  <p>{ar ? "أنا مدربك الاستراتيجي. ابدأ بسؤالي عن أي شيء في كلاش رويال." : "I'm your strategy coach. Ask me anything about Clash Royale."}</p>
+                </div>
+              )}
+
+              {coachMessages.map((message, index) => (
+                <div key={index} className={`chat-message ${message.role === "user" ? "user-message" : "ai-message"}`}>
+                  <div className="chat-avatar">{message.role === "user" ? "👑" : "✨"}</div>
+                  <div className="chat-bubble">
+                    <small>{message.role === "user" ? (ar ? "أنت" : "You") : "Royale Coach"}</small>
+                    <p>{message.content}</p>
+                  </div>
+                </div>
+              ))}
+
+              {coachLoading && (
+                <div className="chat-message ai-message">
+                  <div className="chat-avatar">✨</div>
+                  <div className="chat-bubble">
+                    <p>{ar ? "المدرب يفكر..." : "Coach is thinking..."}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="coach-input-area">
+              <textarea
+                value={question}
+                onChange={event => setQuestion(event.target.value)}
+                onKeyDown={event => {
+                  if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault();
+                    askCoach();
+                  }
+                }}
+                placeholder={t.question}
+                disabled={coachLoading}
+              />
+              <button
+                className="btn-primary coach-submit"
+                onClick={() => askCoach()}
+                disabled={coachLoading || !question.trim()}
+              >
+                {ar ? "إرسال" : "Send"}<Sparkles size={16} />
+              </button>
+            </div>
+
+            <button
+              className="coach-clear"
+              onClick={() => setCoachMessages([])}
+              disabled={coachLoading || !coachMessages.length}
+            >
+              {ar ? "مسح المحادثة" : "Clear conversation"}
+            </button>
+
+            <div className="tool-footnote">
+              {ar ? "مدرب متخصص في Clash Royale ويستخدم Gemini AI." : "An AI coach specialized in Clash Royale using Gemini AI."}
+            </div>
           </div>
         </div>
       </section>
-      <section className="closing-banner"><div className="closing-crown">♛</div><div><div className="eyebrow">{t.live}</div><h2>{ar ? "كل معركة فرصة للتطور." : "Every battle is a chance to improve."}</h2><p>{ar ? "ابدأ ببناء تشكيلتك واكتشف أسلوب لعبك." : "Start building your deck and find your winning style."}</p></div><a className="btn-primary" href="#builder">{t.analyze}<ChevronRight size={16} /></a></section>
-    </main>
-    <footer><a className="brand footer-brand" href="#home"><span className="brand-mark"><Crown size={20} /></span><span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span></a><p>{t.footer}<br /><small>{t.disclaimer}</small></p><div className="footer-links"><a href="https://developer.clashroyale.com/" target="_blank" rel="noreferrer">Developer API <ExternalLink size={12} /></a><a href="https://supercell.com/" target="_blank" rel="noreferrer">Supercell <ExternalLink size={12} /></a></div><div className="lost-credit">© 2026 LOST. All rights reserved.</div></footer>
 
-    {selectedCard && <div className="card-modal-backdrop" role="presentation" onClick={() => setSelectedCard(null)}><section className="card-modal" role="dialog" aria-modal="true" aria-label={t.details} onClick={event => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedCard(null)} aria-label="Close"><X /></button><div className="modal-card-emoji">{selectedCard.emoji}</div><h3>{ar ? selectedCard.ar : selectedCard.name}</h3><p className="modal-rarity">{selectedCard.rarity}</p><div className="modal-stat"><span>{t.elixirCost}</span><strong><Zap size={16} />{selectedCard.elixir}</strong></div><div className="modal-stat"><span>{t.role}</span><strong>{selectedCard.role}</strong></div><div className="modal-actions"><button className="btn-primary" onClick={() => { addCard(selectedCard.name); setSelectedCard(null); }}>{<Plus size={15} />}{t.addToDeck}</button><button className="btn-secondary" onClick={() => toggleFavorite(selectedCard.name)}><Heart size={15} fill={favoriteCards.includes(selectedCard.name) ? "currentColor" : "none"} />{favoriteCards.includes(selectedCard.name) ? t.unfavorite : t.favorite}</button></div></section></div>}
+      <section className="closing-banner">
+        <div className="closing-crown">♛</div>
+        <div>
+          <div className="eyebrow">{t.live}</div>
+          <h2>{ar ? "كل معركة فرصة للتطور." : "Every battle is a chance to improve."}</h2>
+          <p>{ar ? "ابدأ ببناء تشكيلتك واكتشف أسلوب لعبك." : "Start building your deck and find your winning style."}</p>
+        </div>
+        <a className="btn-primary" href="#builder">{t.analyze}<ChevronRight size={16} /></a>
+      </section>
+    </main>
+
+    <footer>
+      <a className="brand footer-brand" href="#home">
+        <span className="brand-mark"><Crown size={20} /></span>
+        <span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span>
+      </a>
+      <p>{t.footer}<br /><small>{t.disclaimer}</small></p>
+      <div className="footer-links">
+        <a href="https://developer.clashroyale.com/" target="_blank" rel="noreferrer">Developer API <ExternalLink size={12} /></a>
+        <a href="https://supercell.com/" target="_blank" rel="noreferrer">Supercell <ExternalLink size={12} /></a>
+      </div>
+      <div className="lost-credit">© 2026 LOST. All rights reserved.</div>
+    </footer>
+
+    {selectedCard && (
+      <div className="card-modal-backdrop" role="presentation" onClick={() => setSelectedCard(null)}>
+        <section className="card-modal" role="dialog" aria-modal="true" aria-label={t.details} onClick={event => event.stopPropagation()}>
+          <button className="modal-close" onClick={() => setSelectedCard(null)} aria-label="Close"><X /></button>
+          <div className="modal-card-emoji">{selectedCard.emoji}</div>
+          <h3>{ar ? selectedCard.ar : selectedCard.name}</h3>
+          <p className="modal-rarity">{selectedCard.rarity}</p>
+          <div className="modal-stat">
+            <span>{t.elixirCost}</span>
+            <strong><Zap size={16} />{selectedCard.elixir}</strong>
+          </div>
+          <div className="modal-stat">
+            <span>{t.role}</span>
+            <strong>{selectedCard.role}</strong>
+          </div>
+          <div className="modal-actions">
+            <button className="btn-primary" onClick={() => { addCard(selectedCard.name); setSelectedCard(null); }}>
+              <Plus size={15} />{t.addToDeck}
+            </button>
+            <button className="btn-secondary" onClick={() => toggleFavorite(selectedCard.name)}>
+              <Heart size={15} fill={favoriteCards.includes(selectedCard.name) ? "currentColor" : "none"} />
+              {favoriteCards.includes(selectedCard.name) ? t.unfavorite : t.favorite}
+            </button>
+          </div>
+        </section>
+      </div>
+    )}
   </div>;
+
 }
 
 export default App;
