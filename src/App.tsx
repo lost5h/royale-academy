@@ -408,12 +408,103 @@ useEffect(() => {
         <div className="deck-grid">{sampleDecks.map((item, index) => <article className="deck-card" key={item.title}><div className={`deck-visual deck-v${index}`}><span className="deck-tag">{item.tag}</span><div className="deck-emojis">{item.cards.slice(0, 4).map(name => <span key={name}>{cards.find(card => card.name === name)?.emoji || "✨"}</span>)}</div><div className="deck-visual-bottom"><span>ROYALE ACADEMY</span><Crown size={18} /></div></div><div className="deck-info"><div><h3>{item.title}</h3><p>{item.subtitle}</p></div><div className="elixir-pill"><Zap size={13} />{item.avg.toFixed(1)}</div></div><div className="deck-card-footer"><span>{item.cards.length} CARDS</span><button onClick={() => useDeck(item.cards)}>{ar ? "جرّب التشكيلة" : "TRY THIS DECK"}<ChevronRight size={14} /></button></div></article>)}</div>
       </section>
 
-      <section className="section cards-section" id="cards"><div className="section-heading"><div><div className="eyebrow">CARD DATABASE</div><h2>{t.cardsTitle}</h2><p>{t.cardsSub}</p></div><span className="section-index">02 / CARD LIBRARY</span></div>
-        <div className="card-library-panel"><div className="library-toolbar"><div className="search-box"><Search size={17} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder={t.search} /></div><select value={rarityFilter} onChange={event => setRarityFilter(event.target.value)} aria-label={t.rarity}>{rarities.map(rarity => <option key={rarity} value={rarity}>{rarity === "All" ? t.all : rarity}</option>)}</select><button className={`filter-toggle ${showFavoritesOnly ? "active" : ""}`} onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}><Heart size={15} />{t.favorites}</button></div>
-          <div className="card-library">{filteredCards.map(card => <article className="game-card-wrap" key={card.name}><button className="game-card" onClick={() => setSelectedCard(card)}><span className="game-card-emoji">{card.emoji}</span><span className="game-card-name">{ar ? card.ar : card.name}</span><span className="game-card-meta"><span className="elixir-dot">{card.elixir}</span>{card.rarity}</span></button><button className={`favorite-card ${favoriteCards.includes(card.name) ? "is-favorite" : ""}`} aria-label={favoriteCards.includes(card.name) ? t.unfavorite : t.favorite} onClick={() => toggleFavorite(card.name)}><Heart size={15} fill={favoriteCards.includes(card.name) ? "currentColor" : "none"} /></button></article>)}</div>
-          {filteredCards.length === 0 && <p className="empty-state">{showFavoritesOnly ? t.noFavorites : (ar ? "لا توجد بطاقات تطابق البحث." : "No cards match your search.")}</p>}
-        </div>
-      </section>
+      
+<section className="section cards-section card-vault-section" id="cards">
+  <div className="section-heading">
+    <div>
+      <div className="eyebrow">THE ROYALE COLLECTION</div>
+      <h2>{t.cardsTitle}</h2>
+      <p>{t.cardsSub}</p>
+    </div>
+    <span className="section-index">02 / CARD VAULT</span>
+  </div>
+
+  <div className="card-vault-panel">
+    <div className="card-vault-toolbar">
+      <div className="card-vault-search">
+        <Search size={17} />
+        <input
+          value={query}
+          onChange={event => setQuery(event.target.value)}
+          placeholder={t.search}
+        />
+      </div>
+
+      <select
+        value={rarityFilter}
+        onChange={event => setRarityFilter(event.target.value)}
+        aria-label={t.rarity}
+      >
+        {rarities.map(rarity => (
+          <option key={rarity} value={rarity}>
+            {rarity === "All" ? t.all : rarity}
+          </option>
+        ))}
+      </select>
+
+      <button
+        className={`card-vault-filters ${showFavoritesOnly ? "active" : ""}`}
+        onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
+      >
+        <Heart size={15} />
+        {t.favorites}
+      </button>
+    </div>
+
+    <div className="card-vault-count">
+      <span>{ar ? "البطاقات المتاحة" : "AVAILABLE CARDS"}</span>
+      <strong>{filteredCards.length}</strong>
+    </div>
+
+    <div className="card-vault-grid">
+      {filteredCards.map(card => (
+        <article className="vault-card" key={card.name}>
+          <button
+            className="vault-card-button"
+            onClick={() => setSelectedCard(card)}
+          >
+            <span className="vault-card-top">
+              <span className="vault-elixir">{card.elixir}</span>
+              <span className="vault-card-rarity">{card.rarity}</span>
+            </span>
+
+            <span className="vault-card-art">
+              <span>{card.emoji}</span>
+            </span>
+
+            <span className="vault-card-title">
+              {ar ? card.ar : card.name}
+            </span>
+
+            <span className="vault-card-action">
+              {ar ? "عرض التفاصيل" : "VIEW CARD"}
+            </span>
+          </button>
+
+          <button
+            className={`vault-favorite ${favoriteCards.includes(card.name) ? "is-favorite" : ""}`}
+            aria-label={favoriteCards.includes(card.name) ? t.unfavorite : t.favorite}
+            onClick={() => toggleFavorite(card.name)}
+          >
+            <Heart
+              size={15}
+              fill={favoriteCards.includes(card.name) ? "currentColor" : "none"}
+            />
+          </button>
+        </article>
+      ))}
+    </div>
+
+    {filteredCards.length === 0 && (
+      <p className="empty-state">
+        {showFavoritesOnly
+          ? t.noFavorites
+          : (ar ? "لا توجد بطاقات تطابق البحث." : "No cards match your search.")}
+      </p>
+    )}
+  </div>
+</section>
+
 
       <section className="section builder-section" id="builder"><div className="section-heading"><div><div className="eyebrow">YOUR CARDS. YOUR STRATEGY.</div><h2>{t.builderTitle}</h2><p>{t.builderSub}</p></div><span className="section-index">03 / DECK LAB</span></div>
         <div className="builder-layout"><div className="builder-main"><div className="builder-toolbar"><div className="search-box"><Search size={17} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder={t.search} /></div><span className="card-count">{deck.length} / 8</span></div><div className="card-library">{builderCards.map(card => <button key={card.name} className={`game-card ${deck.includes(card.name) ? "chosen" : ""}`} onClick={() => addCard(card.name)} disabled={!deck.includes(card.name) && deck.length >= 8}><span className="game-card-emoji">{card.emoji}</span><span className="game-card-name">{ar ? card.ar : card.name}</span><span className="game-card-meta"><span className="elixir-dot">{card.elixir}</span>{card.rarity}</span>{deck.includes(card.name) && <span className="chosen-check"><Check size={12} /></span>}</button>)}</div></div>
