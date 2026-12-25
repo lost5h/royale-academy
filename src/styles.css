@@ -3621,6 +3621,22 @@ main {
     radial-gradient(ellipse at 80% 0%, rgba(100, 59, 164, .07), transparent 42%);
 }
 
+/* Keep the fixed desktop navigation rail from covering page content. */
+.app[data-page] main {
+  width: calc(100% - 225px);
+  margin-left: 225px;
+}
+.app.rtl[data-page] main {
+  margin-left: 0;
+  margin-right: 225px;
+}
+.app.rtl .dashboard-sidebar {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid rgba(185, 151, 255, .17);
+}
+
 .dashboard-home {
   border-bottom: 1px solid rgba(185, 151, 255, .09);
 }
