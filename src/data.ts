@@ -109,7 +109,7 @@ cards.push(
   { name: "Furnace", ar: "الفرن", elixir: 4, rarity: "Rare", role: "Building / pressure", emoji: "🔥" },
   { name: "Goblin Demolisher", ar: "مدمر الغوبلن", elixir: 4, rarity: "Rare", role: "Ground pressure", emoji: "💥" },
   { name: "Goblin Hut", ar: "كوخ الغوبلن", elixir: 4, rarity: "Rare", role: "Building / spawner", emoji: "🏚️" },
-  { name: "Hunter", ar: "الصياد", elixir: 4, rarity: "Rare", role: "Close-range defense", emoji: "🔫" },
+  { name: "Hunter", ar: "الصياد", elixir: 4, rarity: "Epic", role: "Close-range defense", emoji: "🔫" },
   { name: "Zappies", ar: "زابيز", elixir: 4, rarity: "Rare", role: "Stun / defense", emoji: "⚡" },
   { name: "Inferno Tower", ar: "برج الجحيم", elixir: 5, rarity: "Rare", role: "Tank killer", emoji: "🔥" },
   { name: "Royal Hogs", ar: "الخنازير الملكية", elixir: 5, rarity: "Rare", role: "Split-lane pressure", emoji: "🐗" },
@@ -119,7 +119,7 @@ cards.push(
 
   // Epic
   { name: "Barbarian Barrel", ar: "برميل البرابرة", elixir: 2, rarity: "Epic", role: "Ground spell / control", emoji: "🛢️" },
-  { name: "Giant Snowball", ar: "كرة الثلج العملاقة", elixir: 2, rarity: "Epic", role: "Spell / knockback", emoji: "❄️" },
+  { name: "Giant Snowball", ar: "كرة الثلج العملاقة", elixir: 2, rarity: "Common", role: "Spell / knockback", emoji: "❄️" },
   { name: "Goblin Curse", ar: "لعنة الغوبلن", elixir: 2, rarity: "Epic", role: "Area control spell", emoji: "☠️" },
   { name: "Rage", ar: "الغضب", elixir: 2, rarity: "Epic", role: "Troop boost spell", emoji: "💢" },
   { name: "Wall Breakers", ar: "محطمو الجدران", elixir: 2, rarity: "Epic", role: "Fast win condition", emoji: "💣" },
@@ -159,4 +159,24 @@ cards.push(
   { name: "Goblinstein", ar: "غوبلنشتاين", elixir: 5, rarity: "Champion", role: "Dual-unit pressure", emoji: "🧟" },
   { name: "Boss Bandit", ar: "زعيمة اللصوص", elixir: 6, rarity: "Champion", role: "Dash / pressure", emoji: "🥷" },
   { name: "Barbarian King", ar: "ملك البرابرة", elixir: 7, rarity: "Champion", role: "Champion / frontline", emoji: "👑" }
+    // Additional Common
+  { name: "Berserker", ar: "المحاربة الشرسة", elixir: 2, rarity: "Common", role: "Fast ground pressure", emoji: "⚔️" },
+
+  // Additional Rare
+  { name: "Suspicious Bush", ar: "الشجيرة المشبوهة", elixir: 2, rarity: "Rare", role: "Ambush / surprise pressure", emoji: "🌿" },
+  { name: "Minion Giant", ar: "عملاق المينيون", elixir: 4, rarity: "Rare", role: "Tank / air support", emoji: "👹" },
+
+  // Additional Epic
+  { name: "Freeze", ar: "التجميد", elixir: 4, rarity: "Epic", role: "Freeze spell / control", emoji: "🧊" },
+  { name: "Goblin Drill", ar: "حفّارة الغوبلن", elixir: 4, rarity: "Epic", role: "Burrowing win condition", emoji: "⛏️" },
+  { name: "Vines", ar: "الكروم", elixir: 3, rarity: "Epic", role: "Area control / root", emoji: "🌿" },
+  { name: "Rune Giant", ar: "العملاق الروني", elixir: 4, rarity: "Epic", role: "Support tank", emoji: "🔮" },
+  { name: "Void", ar: "الفراغ", elixir: 5, rarity: "Epic", role: "Damage spell", emoji: "🌌" },
+  { name: "Giant Skeleton", ar: "الهيكل العظمي العملاق", elixir: 6, rarity: "Epic", role: "Tank / death bomb", emoji: "💀" },
+
+  // Additional Legendary
+  { name: "Goblin Machine", ar: "آلة الغوبلن", elixir: 5, rarity: "Legendary", role: "Armored pressure / ranged support", emoji: "🤖" },
+
+  // Additional Champion
+  { name: "Little Prince", ar: "الأمير الصغير", elixir: 3, rarity: "Champion", role: "Ranged support / ability", emoji: "🤴" },
 );
