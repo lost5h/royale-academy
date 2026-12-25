@@ -4,7 +4,7 @@ import {
   Swords, Crown, Shield, Sparkles, Search, Menu, X, Globe2,
   ChevronRight, Zap, Trophy, Target, BookOpen, WandSparkles,
   ExternalLink, Plus, Trash2, Copy, Check, UserRound, Star,
-  Heart, Info, Bookmark, BookmarkCheck
+  Heart, HeartPulse, Info, Bookmark, BookmarkCheck
 } from "lucide-react";
 import { cards, sampleDecks } from "./data";
 import PlayerProfile from "./PlayerProfile";
