@@ -2733,3 +2733,208 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* DECK STRATEGY ANALYZER */
+
+.deck-strategy-panel {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid rgba(157, 133, 255, .22);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top right, rgba(125, 75, 220, .13), transparent 55%),
+    linear-gradient(145deg, #151027, #0e0b1b);
+}
+
+.strategy-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.strategy-heading h3 {
+  margin: 7px 0;
+  color: #f2eaff;
+  font-size: 21px;
+}
+
+.strategy-heading p {
+  margin: 0;
+  color: #9290a9;
+  font-size: 12px;
+}
+
+.strategy-score {
+  min-width: 95px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 13px;
+  background: rgba(157, 133, 255, .12);
+  border: 1px solid rgba(157, 133, 255, .25);
+}
+
+.strategy-score span,
+.strategy-metric span {
+  display: block;
+  color: #9691ac;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.strategy-score strong {
+  display: block;
+  color: #c7a8ff;
+  font-size: 27px;
+}
+
+.strategy-score small {
+  font-size: 10px;
+  color: #89829e;
+}
+
+.strategy-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 17px;
+}
+
+.strategy-metric {
+  position: relative;
+  padding: 17px;
+  min-height: 100px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(157, 133, 255, .13);
+}
+
+.strategy-metric strong {
+  display: block;
+  margin-top: 12px;
+  color: #eee6ff;
+  font-size: 25px;
+}
+
+.strategy-metric > svg {
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  color: #a985ff;
+}
+
+.strategy-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.strategy-result-card {
+  padding: 19px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+  border: 1px solid rgba(157, 133, 255, .13);
+}
+
+.strategy-result-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: #c5a6ff;
+  font-size: 13px;
+}
+
+.strategy-result-card p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+  color: #c5c0d5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.strategy-result-card p svg {
+  flex-shrink: 0;
+  color: #a98aff;
+}
+
+.strategy-advice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 16px;
+  padding: 17px;
+  border-radius: 13px;
+  background: rgba(135, 91, 230, .1);
+  border: 1px solid rgba(157, 133, 255, .2);
+}
+
+.strategy-advice > svg {
+  flex-shrink: 0;
+  color: #bd9aff;
+}
+
+.strategy-advice strong {
+  color: #c9adff;
+  font-size: 11px;
+}
+
+.strategy-advice p {
+  margin: 7px 0 0;
+  color: #c6bfd8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.strategy-empty {
+  padding: 35px 15px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+  border: 1px dashed rgba(157, 133, 255, .25);
+}
+
+.strategy-empty svg {
+  color: #ad8aff;
+}
+
+.strategy-empty p {
+  color: #c5bfd6;
+  font-size: 13px;
+}
+
+.strategy-empty span {
+  color: #b99aff;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .deck-strategy-panel {
+    padding: 17px;
+  }
+
+  .strategy-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .strategy-results {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-heading h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 390px) {
+  .strategy-heading {
+    align-items: flex-start;
+  }
+
+  .strategy-score {
+    min-width: 72px;
+  }
+}
