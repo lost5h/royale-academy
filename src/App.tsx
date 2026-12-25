@@ -297,6 +297,15 @@ function App() {
   const t = copy[lang];
   const ar = lang === "ar";
 
+  const navGroups = [
+    { label: t.nav[0], icon: Swords, links: [["decks", ar ? "مكتبة التشكيلات" : "Deck Library"], ["builder", ar ? "منشئ التشكيلات" : "Deck Builder"], ["deck-doctor", ar ? "طبيب التشكيلات" : "Deck Doctor"], ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"], ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"]] },
+    { label: t.nav[1], icon: BookOpen, links: [["strategy-academy", ar ? "دروس الاستراتيجيات" : "Strategy Lessons"], ["battle-tactics", ar ? "تكتيكات المعارك" : "Battle Tactics"], ["card-mastery", ar ? "إتقان البطاقات" : "Card Mastery"], ["pro-training", ar ? "التدريب الاحترافي" : "Pro Training"], ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"]] },
+    { label: t.nav[2], icon: Shield, links: [["arena", ar ? "دليل الأكاديمية" : "Arena Guide"], ["arena-roadmap", ar ? "خارطة الساحات" : "Arena Roadmap"]] },
+    { label: t.nav[3], icon: Star, links: [["cards", ar ? "موسوعة البطاقات" : "Card Encyclopedia"]] },
+    { label: t.nav[4], icon: Trophy, links: [["tools", ar ? "ملف اللاعب والمدرب" : "Player & Coach"], ["battle-analyzer", ar ? "محلل المعارك" : "Battle Analyzer"], ["matchup-simulator", ar ? "محاكي المواجهات" : "Matchup Simulator"]] }
+  ];
+
+
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = ar ? "rtl" : "ltr";
@@ -541,22 +550,7 @@ function App() {
           <span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span>
         </a>
 
-        <nav className="desktop-nav kingdom-nav" aria-label={ar ? "أقسام المملكة" : "Kingdom sections"}>
-          {[
-            { label: t.nav[0], links: [["decks", ar ? "مكتبة التشكيلات" : "Deck Library"], ["builder", ar ? "منشئ التشكيلات" : "Deck Builder"], ["deck-doctor", ar ? "طبيب التشكيلات" : "Deck Doctor"], ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"], ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"]] },
-            { label: t.nav[1], links: [["strategy-academy", ar ? "دروس الاستراتيجيات" : "Strategy Lessons"], ["battle-tactics", ar ? "تكتيكات المعارك" : "Battle Tactics"], ["card-mastery", ar ? "إتقان البطاقات" : "Card Mastery"], ["pro-training", ar ? "التدريب الاحترافي" : "Pro Training"], ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"]] },
-            { label: t.nav[2], links: [["arena", ar ? "دليل الأكاديمية" : "Arena Guide"], ["arena-roadmap", ar ? "خارطة الساحات" : "Arena Roadmap"]] },
-            { label: t.nav[3], links: [["cards", ar ? "موسوعة البطاقات" : "Card Encyclopedia"]] },
-            { label: t.nav[4], links: [["tools", ar ? "ملف اللاعب والمدرب" : "Player & Coach"], ["battle-analyzer", ar ? "محلل المعارك" : "Battle Analyzer"], ["matchup-simulator", ar ? "محاكي المواجهات" : "Matchup Simulator"]] }
-          ].map((group, index) => (
-            <details className="kingdom-nav-group" key={group.label}>
-              <summary>{group.label}<ChevronRight size={13} /></summary>
-              <div className="kingdom-nav-menu">
-                {group.links.map(([page, label]) => <a key={page} href={`#${page}`}>{label}<ChevronRight size={13} /></a>)}
-              </div>
-            </details>
-          ))}
-        </nav>
+        <div className="desktop-nav-spacer" aria-hidden="true" />
 
         <div className="header-actions">
           <button className="lang-btn" onClick={() => setLang(ar ? "en" : "ar")}>
@@ -574,6 +568,33 @@ function App() {
           </button>
         </div>
       </header>
+      <aside className="dashboard-sidebar" aria-label={ar ? "القائمة الرئيسية" : "Main navigation"}>
+        <div className="sidebar-heading">
+          <span className="sidebar-heading-icon"><Crown size={20} /></span>
+          <span><strong>ROYALE <b>ACADEMY</b></strong><small>{ar ? "مركز قيادة اللاعب" : "PLAYER COMMAND CENTER"}</small></span>
+        </div>
+        <a className={`sidebar-link ${activePage === "home" ? "active" : ""}`} href="#home">
+          <Crown size={17} /><span>{ar ? "الرئيسية" : "Home"}</span>
+        </a>
+        <div className="sidebar-label">{ar ? "الأقسام الرئيسية" : "MAIN SECTIONS"}</div>
+        {navGroups.map((group, index) => (
+          <details className="sidebar-nav-group" key={group.label} open={group.links.some(([page]) => activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide"))}>
+            <summary><group.icon size={18} /><span>{group.label}</span><ChevronRight className="sidebar-chevron" size={15} /></summary>
+            <div className="sidebar-submenu">
+              {group.links.map(([page, label]) => (
+                <a key={page} className={activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide") ? "active" : ""} href={`#${page}`}>{label}</a>
+              ))}
+            </div>
+          </details>
+        ))}
+        <div className="sidebar-bottom">
+          <div className="sidebar-mini-logo"><Crown size={17} /></div>
+          <strong>ROYALE ACADEMY</strong>
+          <small>{ar ? "تعلّم • طوّر • انتصر" : "LEARN • REFINE • WIN"}</small>
+          <div className="sidebar-version">BUILT BY LOST</div>
+        </div>
+      </aside>
+
 
       {mobile && (
         <nav className="mobile-nav kingdom-mobile-nav" aria-label={ar ? "أقسام المملكة" : "Kingdom sections"}>
