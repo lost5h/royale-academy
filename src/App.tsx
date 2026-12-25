@@ -508,7 +508,25 @@ useEffect(() => {
 
       <section className="section builder-section" id="builder"><div className="section-heading"><div><div className="eyebrow">YOUR CARDS. YOUR STRATEGY.</div><h2>{t.builderTitle}</h2><p>{t.builderSub}</p></div><span className="section-index">03 / DECK LAB</span></div>
         <div className="builder-layout"><div className="builder-main"><div className="builder-toolbar"><div className="search-box"><Search size={17} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder={t.search} /></div><span className="card-count">{deck.length} / 8</span></div><div className="card-library">{builderCards.map(card => <button key={card.name} className={`game-card ${deck.includes(card.name) ? "chosen" : ""}`} onClick={() => addCard(card.name)} disabled={!deck.includes(card.name) && deck.length >= 8}><span className="game-card-emoji">{card.emoji}</span><span className="game-card-name">{ar ? card.ar : card.name}</span><span className="game-card-meta"><span className="elixir-dot">{card.elixir}</span>{card.rarity}</span>{deck.includes(card.name) && <span className="chosen-check"><Check size={12} /></span>}</button>)}</div></div>
-          <aside className="deck-sidebar"><div className="sidebar-title"><h3>{t.selected}</h3><span>{deck.length}/8</span></div><div className="selected-grid">{Array.from({ length: 8 }, (_, index) => { const card = selectedCards[index]; return <div className={`selected-slot ${card ? "filled" : ""}`} key={index}>{card ? <><span>{card.emoji}</span><small>{ar ? card.ar : card.name}</small><button aria-label="Remove card" onClick={() => setDeck(current => current.filter(name => name !== card.name))}><X size={12} /></button></> : <span className="slot-plus"><Plus size={17} /></span>}</div>; })}</div><div className="avg-row"><span>{t.average}</span><strong><Zap size={16} />{avg.toFixed(1)}</strong></div><div className="sidebar-actions"><button className="btn-primary full" onClick={() => setDeck([])}><Trash2 size={15} />{t.clear}</button><button className="btn-secondary full" onClick={copyDeck} disabled={!deck.length}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? t.copied : t.copy}</button></div><div className="analysis-box"><div className="analysis-title"><Sparkles size={16} />{t.analyzeTitle}</div><p>{deck.length < 8 ? t.need : t.good}</p>{deck.length === 8 && <p>{avg > 4.4 ? t.high : avg < 2.7 ? t.low : (ar ? "متوسط الإكسير مناسب مبدئياً؛ لكن التآزر وطريقة اللعب مهمان." : "Elixir average looks balanced; synergy and execution matter most.")}</p>}</div>
+          <aside className="deck-sidebar">
+  <div className="sidebar-title">
+    <h3>{t.selected}</h3>
+    <span className="deck-progress-count">{deck.length}/8</span>
+  </div>
+
+  <div className="deck-progress">
+    <div
+      className="deck-progress-fill"
+      style={{ width: `${(deck.length / 8) * 100}%` }}
+    />
+  </div>
+
+  <div className="deck-progress-label">
+    <span>{ar ? "اكتمال التشكيلة" : "DECK COMPLETION"}</span>
+    <strong>{Math.round((deck.length / 8) * 100)}%</strong>
+  </div>
+
+  <div className="selected-grid">{Array.from({ length: 8 }, (_, index) => { const card = selectedCards[index]; return <div className={`selected-slot ${card ? "filled" : ""}`} key={index}>{card ? <><span>{card.emoji}</span><small>{ar ? card.ar : card.name}</small><button aria-label="Remove card" onClick={() => setDeck(current => current.filter(name => name !== card.name))}><X size={12} /></button></> : <span className="slot-plus"><Plus size={17} /></span>}</div>; })}</div><div className="avg-row"><span>{t.average}</span><strong><Zap size={16} />{avg.toFixed(1)}</strong></div><div className="sidebar-actions"><button className="btn-primary full" onClick={() => setDeck([])}><Trash2 size={15} />{t.clear}</button><button className="btn-secondary full" onClick={copyDeck} disabled={!deck.length}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? t.copied : t.copy}</button></div><div className="analysis-box"><div className="analysis-title"><Sparkles size={16} />{t.analyzeTitle}</div><p>{deck.length < 8 ? t.need : t.good}</p>{deck.length === 8 && <p>{avg > 4.4 ? t.high : avg < 2.7 ? t.low : (ar ? "متوسط الإكسير مناسب مبدئياً؛ لكن التآزر وطريقة اللعب مهمان." : "Elixir average looks balanced; synergy and execution matter most.")}</p>}</div>
             <div className="save-deck-box"><h4><Bookmark size={15} />{t.saveDeck}</h4><input value={deckName} onChange={event => setDeckName(event.target.value)} placeholder={t.deckName} /><button className="btn-secondary full" onClick={saveCurrentDeck}><BookmarkCheck size={15} />{t.save}</button>{saveMessage && <small>{saveMessage}</small>}</div>
             <div className="saved-decks"><h4>{t.savedDecks}</h4>{savedDecks.length === 0 ? <p>{t.noSaved}</p> : savedDecks.map(saved => <div className="saved-deck-row" key={saved.id}><button onClick={() => useDeck(saved.cards)}>{saved.name}</button><button aria-label={t.remove} onClick={() => setSavedDecks(current => current.filter(item => item.id !== saved.id))}><Trash2 size={14} /></button></div>)}</div>
           </aside>
