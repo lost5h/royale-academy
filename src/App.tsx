@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { cards, sampleDecks } from "./data";
 import PlayerProfile from "./PlayerProfile";
+import BattleAnalyzer from "./BattleAnalyzer";
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 type SavedDeck = { id: string; name: string; cards: string[] };
@@ -281,7 +282,7 @@ function App() {
           </div>
         </div>
       </section>
-
+      <BattleAnalyzer lang={lang} />
       <section className="closing-banner">
         <div className="closing-crown">♛</div>
         <div>
