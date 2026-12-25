@@ -198,6 +198,7 @@ function App() {
   const pageFromPath = (path: string) => {
     const routes: Record<string, string> = {
       "/": "home",
+      "/guide": "guide",
       "/decks": "decks",
       "/cards": "cards",
       "/deck-builder": "builder",
@@ -213,7 +214,7 @@ function App() {
 
   const navigateTo = (page: string) => {
     const routes: Record<string, string> = {
-      home: "/", decks: "/decks", cards: "/cards", builder: "/deck-builder",
+      home: "/", guide: "/guide", decks: "/decks", cards: "/cards", builder: "/deck-builder",
       tools: "/player", "battle-analyzer": "/battle-analyzer",
       "matchup-simulator": "/matchup-simulator"
     };
@@ -232,7 +233,7 @@ function App() {
       if (!link) return;
       const id = link.getAttribute("href")?.slice(1) || "";
       const pages: Record<string, string> = {
-        home: "home", arena: "home", decks: "decks", cards: "cards",
+        home: "home", arena: "guide", decks: "decks", cards: "cards",
         builder: "builder", tools: "tools", "battle-analyzer": "battle-analyzer",
         "matchup-simulator": "matchup-simulator"
       };
@@ -250,6 +251,12 @@ function App() {
 
   const t = copy[lang];
   const ar = lang === "ar";
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = ar ? "Royale Academy — أكاديمية كلاش رويال" : "Royale Academy — Master the Arena";
+  }, [lang, ar]);
 
   useEffect(() => {
     localStorage.setItem("royale-favorite-cards", JSON.stringify(favoriteCards));
@@ -489,11 +496,12 @@ function App() {
           <span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span>
         </a>
 
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label={ar ? "التنقل الرئيسي" : "Main navigation"}>
           {t.nav.map((label, index) => (
             <a
               key={label}
               href={["#home", "#decks", "#cards", "#arena", "#tools"][index]}
+              aria-current={(["home", "decks", "cards", "guide", "tools"][index] === activePage) ? "page" : undefined}
             >
               {label}
             </a>
@@ -518,12 +526,13 @@ function App() {
       </header>
 
       {mobile && (
-        <nav className="mobile-nav">
+        <nav className="mobile-nav" aria-label={ar ? "التنقل الرئيسي" : "Main navigation"}>
           {t.nav.map((label, index) => (
             <a
               onClick={() => setMobile(false)}
               key={label}
               href={["#home", "#decks", "#cards", "#arena", "#tools"][index]}
+              aria-current={(["home", "decks", "cards", "guide", "tools"][index] === activePage) ? "page" : undefined}
             >
               {label}
             </a>
@@ -557,6 +566,11 @@ function App() {
         <a className={`sidebar-link ${activePage === "cards" ? "active" : ""}`} href="#cards">
           <BookOpen size={18} />
           <span>{ar ? "مكتبة البطاقات" : "Card Library"}</span>
+        </a>
+
+        <a className={`sidebar-link ${activePage === "guide" ? "active" : ""}`} href="#arena">
+          <Shield size={18} />
+          <span>{ar ? "دليل الأكاديمية" : "Academy Guide"}</span>
         </a>
 
         <a className={`sidebar-link ${activePage === "builder" ? "active" : ""}`} href="#builder">
