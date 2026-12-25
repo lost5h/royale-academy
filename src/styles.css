@@ -2547,21 +2547,189 @@ footer {
   }
 }
 
-<div className="sidebar-title">
-  <h3>{t.selected}</h3>
-  <span className="deck-progress-count">{deck.length}/8</span>
-</div>
+/* DECK BUILDER - PRO UPGRADE */
 
-<div className="deck-progress">
-  <div
-    className="deck-progress-fill"
-    style={{ width: `${(deck.length / 8) * 100}%` }}
-  />
-</div>
+.builder-layout {
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 14px;
+  align-items: start;
+}
 
-<div className="deck-progress-label">
-  <span>{ar ? "اكتمال التشكيلة" : "DECK COMPLETION"}</span>
-  <strong>{Math.round((deck.length / 8) * 100)}%</strong>
-</div>
+.builder-main {
+  padding: 15px;
+  border-radius: 16px;
+}
 
-<div className="selected-grid">
+.builder-main .builder-toolbar {
+  margin-bottom: 13px;
+}
+
+.builder-main .card-library {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 470px;
+}
+
+.builder-main .game-card {
+  min-height: 91px;
+  border-radius: 11px;
+}
+
+.deck-sidebar {
+  padding: 15px;
+  border-radius: 16px;
+  position: sticky;
+  top: 92px;
+}
+
+.deck-progress {
+  height: 7px;
+  overflow: hidden;
+  margin-top: 13px;
+  border-radius: 20px;
+  background: #090f1d;
+  border: 1px solid rgba(157, 133, 255, .15);
+}
+
+.deck-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7655d9, #c3a5ff);
+  box-shadow: 0 0 12px rgba(157, 133, 255, .55);
+  transition: width .35s ease;
+}
+
+.deck-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  color: #8290aa;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.deck-progress-label strong {
+  color: #c4a9ff;
+  font-size: 10px;
+}
+
+.deck-progress-count {
+  min-width: 35px;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(157, 133, 255, .13);
+  color: #c8b3ff !important;
+  font-weight: 900;
+}
+
+.selected-grid {
+  gap: 8px;
+  margin: 13px 0;
+}
+
+.selected-slot {
+  height: 76px;
+  border-radius: 10px;
+  transition: .2s ease;
+}
+
+.selected-slot.filled {
+  border-color: rgba(173, 143, 255, .65);
+  box-shadow: inset 0 0 15px rgba(157, 133, 255, .08);
+}
+
+.selected-slot.filled > span {
+  font-size: 25px;
+}
+
+.selected-slot small {
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.avg-row {
+  margin-top: 8px;
+  padding: 13px 0;
+}
+
+.avg-row strong {
+  font-size: 19px;
+}
+
+.sidebar-actions {
+  gap: 8px;
+}
+
+.sidebar-actions button {
+  border-radius: 9px;
+}
+
+.analysis-box,
+.save-deck-box,
+.saved-decks {
+  border-radius: 11px;
+}
+
+.save-deck-box input {
+  font-size: 10px;
+}
+
+.saved-deck-row {
+  transition: background .2s ease;
+}
+
+.saved-deck-row:hover {
+  background: rgba(157, 133, 255, .08);
+}
+
+@media (max-width: 1100px) {
+  .builder-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+
+  .builder-main .card-library {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .deck-sidebar {
+    position: static;
+  }
+
+  .builder-main .card-library {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .builder-main {
+    padding: 11px;
+  }
+
+  .deck-sidebar {
+    padding: 13px;
+  }
+
+  .builder-main .card-library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    max-height: 370px;
+  }
+
+  .selected-slot {
+    height: 68px;
+  }
+}
+
+@media (max-width: 390px) {
+  .builder-main .card-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
