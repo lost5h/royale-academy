@@ -167,6 +167,7 @@ const featureIcons = [Swords, BookOpen, Shield, Sparkles];
 function App() {
   const [lang, setLang] = useState<Lang>("ar");
   const [mobile, setMobile] = useState(false);
+  const [openNavGroup, setOpenNavGroup] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [deck, setDeck] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
@@ -577,12 +578,36 @@ function App() {
           <Crown size={17} /><span>{ar ? "الرئيسية" : "Home"}</span>
         </a>
         <div className="sidebar-label">{ar ? "الأقسام الرئيسية" : "MAIN SECTIONS"}</div>
-        {navGroups.map((group, index) => (
-          <details className="sidebar-nav-group" key={group.label} open={group.links.some(([page]) => activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide"))}>
-            <summary><group.icon size={18} /><span>{group.label}</span><ChevronRight className="sidebar-chevron" size={15} /></summary>
+        {navGroups.map((group) => (
+          <details
+            className="sidebar-nav-group"
+            key={group.label}
+            open={openNavGroup === group.label}
+            onToggle={(event) => {
+              const isOpen = (event.currentTarget as HTMLDetailsElement).open;
+              if (isOpen) setOpenNavGroup(group.label);
+              else if (openNavGroup === group.label) setOpenNavGroup(null);
+            }}
+          >
+            <summary
+              onClick={(event) => {
+                event.preventDefault();
+                setOpenNavGroup(current => current === group.label ? null : group.label);
+              }}
+              aria-expanded={openNavGroup === group.label}
+            >
+              <group.icon size={18} /><span>{group.label}</span><ChevronRight className="sidebar-chevron" size={15} />
+            </summary>
             <div className="sidebar-submenu">
               {group.links.map(([page, label]) => (
-                <a key={page} className={activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide") ? "active" : ""} href={`#${page}`}>{label}</a>
+                <a
+                  key={page}
+                  className={activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide") ? "active" : ""}
+                  href={`#${page}`}
+                  onClick={() => setOpenNavGroup(null)}
+                >
+                  {label}
+                </a>
               ))}
             </div>
           </details>
