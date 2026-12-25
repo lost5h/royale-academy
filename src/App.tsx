@@ -156,6 +156,39 @@ function App() {
       <div className="header-actions"><button className="lang-btn" onClick={() => setLang(ar ? "en" : "ar")}><Globe2 size={16} />{t.language}</button><a className="top-cta" href="#builder">{t.analyze}<ChevronRight size={15} /></a><button className="mobile-menu" onClick={() => setMobile(!mobile)} aria-label="Toggle menu">{mobile ? <X /> : <Menu />}</button></div>
     </header>
     {mobile && <nav className="mobile-nav">{t.nav.map((label, index) => <a onClick={() => setMobile(false)} key={label} href={["#home", "#decks", "#cards", "#arena", "#tools"][index]}>{label}</a>)}</nav>}
+    
+<aside className="dashboard-sidebar">
+  <div className="sidebar-label">{ar ? "القائمة الرئيسية" : "MAIN MENU"}</div>
+
+  <a className="sidebar-link active" href="#home">
+    <span>⌂</span>{ar ? "الرئيسية" : "Dashboard"}
+  </a>
+  <a className="sidebar-link" href="#decks">
+    <span>⚔</span>{ar ? "التشكيلات" : "Deck Library"}
+  </a>
+  <a className="sidebar-link" href="#cards">
+    <span>▣</span>{ar ? "مكتبة البطاقات" : "Card Library"}
+  </a>
+  <a className="sidebar-link" href="#builder">
+    <span>✦</span>{ar ? "منشئ التشكيلات" : "Deck Builder"}
+  </a>
+
+  <div className="sidebar-label">{ar ? "أدوات اللاعب" : "PLAYER TOOLS"}</div>
+
+  <a className="sidebar-link" href="#tools">
+    <span>♙</span>{ar ? "ملف اللاعب والمدرب" : "Player & AI Coach"}
+  </a>
+  <a className="sidebar-link" href="#battle-analyzer">
+    <span>◈</span>{ar ? "محلل المعارك" : "Battle Analyzer"}
+  </a>
+
+  <div className="sidebar-bottom">
+    <div className="sidebar-mini-logo">♛</div>
+    <strong>ROYALE ACADEMY</strong>
+    <small>POWERED BY LOST</small>
+  </div>
+</aside>
+
 
     <main>
       <section className="hero" id="home">
