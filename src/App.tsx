@@ -725,11 +725,16 @@ function App() {
             </div>
 
             <div className="dashboard-emblem">
-              <div className="dashboard-emblem-ring">
-                <Crown size={76} />
+              <div className="dashboard-arena-orbit" aria-hidden="true"><i /><i /><i /></div>
+              <div className="dashboard-arena-art" aria-hidden="true">
+                <CardImage name="P.E.K.K.A" className="arena-character arena-character-main" />
+                <CardImage name="Princess" className="arena-character arena-character-side" />
+                <CardImage name="Knight" className="arena-character arena-character-front" />
               </div>
-              <span>ROYALE ACADEMY</span>
-              <small>STRATEGY • SKILL • VICTORY</small>
+              <div className="dashboard-emblem-caption">
+                <span><Crown size={15} /> ROYALE ACADEMY</span>
+                <small>STRATEGY • SKILL • VICTORY</small>
+              </div>
             </div>
           </div>
 
