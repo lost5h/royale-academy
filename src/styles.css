@@ -1341,3 +1341,553 @@ footer {
     display: none;
   }
 }
+/* =========================================
+   ROYALE ACADEMY — HOME DASHBOARD V3
+   Compact Deck Cards — LOST
+========================================= */
+
+.dashboard-home {
+  width: min(1450px, 100%);
+  margin: 0 auto;
+  padding: 38px 5% 25px;
+}
+
+.dashboard-welcome {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 25px;
+  min-height: 265px;
+  padding: 32px 38px;
+  overflow: hidden;
+  border: 1px solid rgba(190, 157, 255, .2);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 80% 45%, rgba(137, 83, 220, .23), transparent 35%),
+    linear-gradient(120deg, #1b1230, #100b1e 75%);
+}
+
+.dashboard-welcome h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(35px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.dashboard-welcome h1 em {
+  color: #bd9aff;
+}
+
+.dashboard-welcome p {
+  max-width: 470px;
+  color: #a99cbd;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.dashboard-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dashboard-welcome-actions .btn-primary,
+.dashboard-welcome-actions .btn-secondary {
+  padding: 11px 15px;
+  font-size: 10px;
+}
+
+.dashboard-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #c5a4ff;
+  text-align: center;
+}
+
+.dashboard-emblem-ring {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(190, 157, 255, .3);
+  border-radius: 50%;
+  background: radial-gradient(circle, #54347d66, #1a112c 70%);
+  box-shadow: 0 0 45px rgba(145, 92, 255, .15);
+}
+
+.dashboard-emblem-ring svg {
+  color: #c5a4ff;
+  filter: drop-shadow(0 0 15px rgba(167, 123, 255, .5));
+}
+
+.dashboard-emblem > span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.dashboard-emblem small {
+  color: #817495;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* Dashboard statistics */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.dashboard-stat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #1b1530, #110d20);
+}
+
+.dashboard-stat-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #c5a4ff;
+  background: rgba(167, 123, 255, .13);
+}
+
+.dashboard-stat strong,
+.dashboard-stat small {
+  display: block;
+}
+
+.dashboard-stat strong {
+  color: #f5efff;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.dashboard-stat small {
+  margin-top: 4px;
+  color: #9889ad;
+  font-size: 9px;
+}
+
+/* Quick access and recent decks */
+
+.dashboard-home-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.dashboard-quick-panel,
+.dashboard-recent-panel {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #19132b, #100c1e);
+}
+
+.dashboard-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.dashboard-panel-heading > div > span {
+  color: #a77bff;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-panel-heading h3 {
+  margin: 5px 0 0;
+  color: #f2eaff;
+  font-size: 15px;
+}
+
+.dashboard-panel-heading > svg {
+  color: #b28cff;
+}
+
+.dashboard-panel-heading > a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #b99aff;
+  font-size: 9px;
+  text-decoration: none;
+}
+
+.dashboard-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.dashboard-quick-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(190, 157, 255, .12);
+  border-radius: 11px;
+  background: rgba(167, 123, 255, .045);
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.dashboard-quick-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 123, 255, .4);
+  background: rgba(167, 123, 255, .1);
+}
+
+.dashboard-quick-link > span {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #c5a4ff;
+  background: rgba(167, 123, 255, .15);
+}
+
+.dashboard-quick-link strong {
+  color: #eee5ff;
+  font-size: 10px;
+}
+
+.dashboard-quick-link small {
+  color: #8e819f;
+  font-size: 8px;
+}
+
+/* Recent decks */
+
+.dashboard-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(190, 157, 255, .1);
+  border-radius: 10px;
+  background: rgba(167, 123, 255, .045);
+  color: #c5a4ff;
+  text-align: start;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.dashboard-recent-item:hover {
+  border-color: rgba(167, 123, 255, .4);
+  background: rgba(167, 123, 255, .1);
+}
+
+.dashboard-recent-emojis {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.dashboard-recent-emojis span {
+  width: 27px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  margin-inline-start: -5px;
+  border: 1px solid #5b477d;
+  border-radius: 6px;
+  background: #251a3a;
+  font-size: 15px;
+}
+
+.dashboard-recent-emojis span:first-child {
+  margin-inline-start: 0;
+}
+
+.dashboard-recent-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-recent-info strong,
+.dashboard-recent-info small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-recent-info strong {
+  color: #eee5ff;
+  font-size: 10px;
+}
+
+.dashboard-recent-info small {
+  margin-top: 4px;
+  color: #9284a6;
+  font-size: 8px;
+}
+
+.dashboard-empty {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.dashboard-empty > span {
+  color: #b28cff;
+}
+
+.dashboard-empty strong {
+  color: #e9ddff;
+  font-size: 11px;
+}
+
+.dashboard-empty p {
+  margin: 0;
+  color: #9284a6;
+  font-size: 9px;
+}
+
+.dashboard-empty a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: #bd9aff;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+/* Compact featured deck cards */
+
+.decks-section {
+  padding-top: 35px;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  align-items: stretch;
+}
+
+.deck-card {
+  min-width: 0;
+  border-radius: 13px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.deck-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 123, 255, .45);
+}
+
+.deck-visual {
+  height: 94px;
+}
+
+.deck-emojis {
+  gap: 6px;
+}
+
+.deck-emojis span {
+  width: 39px;
+  height: 49px;
+  border-radius: 7px;
+  font-size: 25px;
+}
+
+.deck-tag {
+  top: 8px;
+  left: 9px;
+  padding: 4px 6px;
+  font-size: 7px;
+}
+
+.deck-visual-bottom {
+  bottom: 7px;
+  left: 10px;
+  right: 10px;
+  font-size: 7px;
+}
+
+.deck-info {
+  min-height: 57px;
+  padding: 10px 12px;
+  gap: 7px;
+}
+
+.deck-info h3 {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.deck-info p {
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.elixir-pill {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+.deck-card-footer {
+  padding: 8px 11px;
+}
+
+.deck-card-footer > span {
+  font-size: 7px;
+}
+
+.deck-card-footer button {
+  font-size: 8px;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 1100px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-home {
+    padding: 25px 5% 15px;
+  }
+
+  .dashboard-welcome {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 36px;
+  }
+
+  .dashboard-emblem {
+    display: none;
+  }
+
+  .dashboard-welcome-actions {
+    gap: 8px;
+  }
+
+  .dashboard-welcome-actions a {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 9px;
+  }
+
+  .dashboard-stats {
+    gap: 8px;
+  }
+
+  .dashboard-stat {
+    gap: 9px;
+    padding: 11px 9px;
+  }
+
+  .dashboard-stat-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dashboard-stat strong {
+    font-size: 17px;
+  }
+
+  .dashboard-stat small {
+    font-size: 8px;
+  }
+
+  .dashboard-quick-panel,
+  .dashboard-recent-panel {
+    padding: 14px;
+  }
+
+  .dashboard-quick-link {
+    padding: 10px;
+  }
+
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .deck-visual {
+    height: 82px;
+  }
+
+  .deck-emojis span {
+    width: 31px;
+    height: 41px;
+    font-size: 20px;
+  }
+
+  .deck-info {
+    padding: 9px;
+  }
+
+  .deck-info h3 {
+    font-size: 10px;
+  }
+
+  .deck-info p {
+    font-size: 7px;
+  }
+
+  .deck-card-footer {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .deck-grid {
+    grid-template-columns: 1fr;
+  }
+}
