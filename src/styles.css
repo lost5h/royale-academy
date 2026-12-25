@@ -4525,3 +4525,69 @@ textarea:focus-visible, select:focus-visible {
 .game-card-emoji { width: 100%; height: 54px; display: grid; place-items: center; overflow: hidden; }
 .game-card-image { width: 52px; height: 54px; object-fit: contain; }
 .academy-mini-cards .academy-card-chip > span:last-child { padding: 0; border: 0; background: transparent; }
+
+
+/* Interactive Arena Roadmap */
+.arena-roadmap-section { scroll-margin-top: 28px; }
+.arena-progress-panel { display: grid; grid-template-columns: minmax(180px, .7fr) 1.3fr; gap: 18px; padding: 20px; margin-bottom: 18px; border: 1px solid rgba(177,139,255,.2); border-radius: 18px; background: linear-gradient(120deg, rgba(104,65,180,.18), rgba(20,27,48,.92)); }
+.arena-trophy-input { display: flex; flex-direction: column; gap: 9px; justify-content: center; }
+.arena-trophy-input label { color: #c9bfdf; font-size: 12px; font-weight: 700; }
+.arena-trophy-field { display: flex; align-items: center; gap: 9px; max-width: 230px; padding: 10px 12px; border: 1px solid rgba(191,165,255,.28); border-radius: 11px; color: #d5c1ff; background: rgba(7,11,23,.55); }
+.arena-trophy-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: #fff; background: transparent; font: inherit; font-weight: 800; }
+.arena-current-summary { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding-inline-start: 18px; border-inline-start: 1px solid rgba(190,165,255,.2); }
+.arena-current-summary > span, .arena-next-labels > span { color: #a99cbe; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+.arena-current-summary strong { color: #fff; font-size: 20px; }
+.arena-current-summary small { color: #a99cbe; font-size: 11px; }
+.arena-roadmap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 4px 1px 18px; }
+.arena-roadmap-node { position: relative; display: flex; min-width: 0; min-height: 116px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; overflow: hidden; border: 1px solid rgba(161,143,198,.16); border-radius: 13px; color: #e8e1f5; text-align: start; background: linear-gradient(145deg, rgba(31,39,65,.96), rgba(17,23,42,.96)); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.arena-roadmap-node:hover { transform: translateY(-2px); border-color: rgba(186,151,255,.55); }
+.arena-roadmap-node.selected { border-color: #b28aff; box-shadow: 0 0 0 2px rgba(178,138,255,.13), 0 8px 24px rgba(94,53,163,.18); }
+.arena-roadmap-node.completed { border-color: rgba(88,205,159,.28); }
+.arena-roadmap-node.current { background: linear-gradient(145deg, rgba(91,58,150,.72), rgba(24,29,53,.98)); }
+.arena-node-top { display: flex; width: 100%; align-items: center; justify-content: space-between; color: #bba0ff; }
+.arena-node-number { font-size: 11px; font-weight: 900; letter-spacing: .1em; }
+.arena-roadmap-node.completed .arena-node-top { color: #67d9ac; }
+.arena-roadmap-node strong { font-size: 12px; line-height: 1.35; }
+.arena-roadmap-node small { color: #aaa0bd; font-size: 10px; }
+.arena-roadmap-node em { margin-top: auto; color: #d4b9ff; font-size: 9px; font-style: normal; font-weight: 900; }
+.arena-selected-panel { margin-top: 8px; padding: 20px; border: 1px solid rgba(179,147,255,.2); border-radius: 18px; background: rgba(15,21,39,.78); }
+.arena-selected-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.arena-selected-heading h3 { margin: 5px 0; color: #fff; font-size: 22px; }
+.arena-selected-heading p { margin: 0; color: #a99fbb; font-size: 12px; }
+.arena-selected-trophy { display: flex; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid rgba(246,190,93,.22); border-radius: 12px; color: #f4c36c; background: rgba(246,190,93,.07); }
+.arena-next-progress { margin: 20px 0 24px; }
+.arena-next-labels { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.arena-next-labels strong { color: #d9c9fa; font-size: 11px; }
+.arena-progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.08); }
+.arena-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8755db, #d0a6ff); transition: width .25s ease; }
+.arena-next-progress > small { display: block; margin-top: 7px; color: #948aa9; font-size: 10px; }
+.arena-deck-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.arena-deck-heading h3 { margin: 4px 0 0; color: #fff; font-size: 16px; }
+.arena-deck-count { padding: 6px 9px; border-radius: 8px; color: #c9adff; background: rgba(153,111,226,.13); font-size: 10px; font-weight: 900; }
+.arena-recommended-deck { padding: 15px; border: 1px solid rgba(170,141,222,.16); border-radius: 14px; background: rgba(7,12,25,.52); }
+.arena-recommended-deck-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.arena-recommended-deck-top > div { display: flex; flex-direction: column; gap: 4px; }
+.arena-recommended-deck-top strong { color: #fff; font-size: 14px; }
+.arena-recommended-deck-top small { color: #9e95b0; font-size: 10px; }
+.arena-recommended-deck-top > span { display: flex; align-items: center; gap: 5px; color: #e0b8ff; font-size: 12px; font-weight: 800; }
+.arena-recommended-cards { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 7px; margin: 14px 0; }
+.arena-recommended-card { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 5px; padding: 7px 3px; border: 1px solid rgba(169,143,217,.13); border-radius: 9px; background: rgba(255,255,255,.025); }
+.arena-recommended-card-image { width: 100%; height: 68px; object-fit: contain; }
+.arena-recommended-card small { width: 100%; overflow: hidden; color: #bcb3cb; font-size: 8px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.arena-use-deck { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; }
+.arena-deck-note, .arena-roadmap-footnote { margin: 11px 0 0; color: #9289a4; font-size: 10px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .arena-roadmap-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .arena-roadmap-node { min-height: 108px; padding: 10px 8px; }
+  .arena-roadmap-node strong { font-size: 10px; }
+  .arena-recommended-cards { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .arena-recommended-card-image { height: 76px; }
+}
+@media (max-width: 480px) {
+  .arena-progress-panel { grid-template-columns: 1fr; gap: 14px; padding: 15px; }
+  .arena-current-summary { padding: 12px 0 0; border-inline-start: 0; border-top: 1px solid rgba(190,165,255,.2); }
+  .arena-roadmap-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .arena-selected-panel { padding: 14px; }
+  .arena-selected-heading h3 { font-size: 18px; }
+  .arena-next-labels { flex-direction: column; gap: 5px; }
+}
