@@ -9,6 +9,7 @@ import {
 import { cards, sampleDecks } from "./data";
 import PlayerProfile from "./PlayerProfile";
 import BattleAnalyzer from "./BattleAnalyzer";
+import MatchupSimulator from "./MatchupSimulator";
 
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -198,13 +199,14 @@ function App() {
 
   useEffect(() => {
     const sections = [
-      "home",
-      "decks",
-      "cards",
-      "builder",
-      "tools",
-      "battle-analyzer"
-    ];
+  "home",
+  "decks",
+  "cards",
+  "builder",
+  "tools",
+  "battle-analyzer",
+  "matchup-simulator"
+];
 
     const updateActiveSection = () => {
       let current = "home";
@@ -554,6 +556,13 @@ function App() {
           <Trophy size={18} />
           <span>{ar ? "محلل المعارك" : "Battle Analyzer"}</span>
         </a>
+
+        <a className={`sidebar-link ${activeSection === "matchup-simulator" ? "active" : ""}`}href="#matchup-simulator">
+          <Swords size={18} />
+          <span>{ar ? "محاكي المواجهات" : "Matchup Simulator"}</span>
+        </a>
+
+        
 
         <div className="sidebar-bottom">
           <div className="sidebar-mini-logo"><Crown size={22} /></div>
@@ -1160,6 +1169,11 @@ function App() {
             </>
           )}
         </section>
+        <MatchupSimulator
+  lang={lang}
+  currentDeck={deck}
+  savedDecks={savedDecks}
+/>
 
         <section className="section tools-section" id="tools">
           <div className="section-heading">
