@@ -4372,3 +4372,39 @@ textarea:focus-visible, select:focus-visible {
   .academy-filter-pills { width: 100%; }
   .academy-filter-pills button { flex: 1; }
 }
+
+
+/* Navigation scroll fix: allow the full sidebar and mobile menu to scroll on touch devices. */
+.dashboard-sidebar {
+  height: calc(100vh - 78px);
+  height: calc(100dvh - 78px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 151, 255, .38) transparent;
+}
+
+.dashboard-sidebar .sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .mobile-nav {
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav a {
+    flex-shrink: 0;
+  }
+}
