@@ -21,7 +21,7 @@ type SavedDeck = { id: string; name: string; cards: string[] };
 
 const copy = {
   en: {
-    nav: ["Home", "Decks", "Cards", "Arena Guide", "Tools"],
+    nav: ["Deck Lab", "Academy", "Arenas", "Cards", "Battle Hub"],
     heroKicker: "YOUR STRATEGY STARTS HERE",
     heroTitle: "Master the Arena.",
     heroText: "Build smarter decks, understand every card, and turn every battle into progress.",
@@ -91,7 +91,7 @@ const copy = {
     emptyDeck: "Choose cards from the library to start building."
   },
   ar: {
-    nav: ["الرئيسية", "التشكيلات", "البطاقات", "دليل الساحات", "الأدوات"],
+    nav: ["مختبر التشكيلات", "الأكاديمية", "عالم الساحات", "البطاقات", "المعارك"],
     heroKicker: "استراتيجيتك تبدأ من هنا",
     heroTitle: "سيطر على الساحة.",
     heroText: "ابنِ تشكيلات أذكى، وافهم كل بطاقة، وحوّل كل معركة إلى خطوة نحو التقدم.",
@@ -541,15 +541,20 @@ function App() {
           <span>ROYALE <b>ACADEMY</b><small>MASTER THE ARENA</small></span>
         </a>
 
-        <nav className="desktop-nav" aria-label={ar ? "التنقل الرئيسي" : "Main navigation"}>
-          {t.nav.map((label, index) => (
-            <a
-              key={label}
-              href={["#home", "#decks", "#cards", "#arena", "#tools"][index]}
-              aria-current={(["home", "decks", "cards", "guide", "tools"][index] === activePage) ? "page" : undefined}
-            >
-              {label}
-            </a>
+        <nav className="desktop-nav kingdom-nav" aria-label={ar ? "أقسام المملكة" : "Kingdom sections"}>
+          {[
+            { label: t.nav[0], links: [["decks", ar ? "مكتبة التشكيلات" : "Deck Library"], ["builder", ar ? "منشئ التشكيلات" : "Deck Builder"], ["deck-doctor", ar ? "طبيب التشكيلات" : "Deck Doctor"], ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"], ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"]] },
+            { label: t.nav[1], links: [["strategy-academy", ar ? "دروس الاستراتيجيات" : "Strategy Lessons"], ["battle-tactics", ar ? "تكتيكات المعارك" : "Battle Tactics"], ["card-mastery", ar ? "إتقان البطاقات" : "Card Mastery"], ["pro-training", ar ? "التدريب الاحترافي" : "Pro Training"], ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"]] },
+            { label: t.nav[2], links: [["arena", ar ? "دليل الأكاديمية" : "Arena Guide"], ["arena-roadmap", ar ? "خارطة الساحات" : "Arena Roadmap"]] },
+            { label: t.nav[3], links: [["cards", ar ? "موسوعة البطاقات" : "Card Encyclopedia"]] },
+            { label: t.nav[4], links: [["tools", ar ? "ملف اللاعب والمدرب" : "Player & Coach"], ["battle-analyzer", ar ? "محلل المعارك" : "Battle Analyzer"], ["matchup-simulator", ar ? "محاكي المواجهات" : "Matchup Simulator"]] }
+          ].map((group, index) => (
+            <details className="kingdom-nav-group" key={group.label}>
+              <summary>{group.label}<ChevronRight size={13} /></summary>
+              <div className="kingdom-nav-menu">
+                {group.links.map(([page, label]) => <a key={page} href={`#${page}`}>{label}<ChevronRight size={13} /></a>)}
+              </div>
+            </details>
           ))}
         </nav>
 
@@ -571,127 +576,25 @@ function App() {
       </header>
 
       {mobile && (
-        <nav className="mobile-nav" aria-label={ar ? "التنقل الرئيسي" : "Main navigation"}>
-          {t.nav.map((label, index) => (
-            <a
-              onClick={() => setMobile(false)}
-              key={label}
-              href={["#home", "#decks", "#cards", "#arena", "#tools"][index]}
-              aria-current={(["home", "decks", "cards", "guide", "tools"][index] === activePage) ? "page" : undefined}
-            >
-              {label}
-            </a>
-          ))}
+        <nav className="mobile-nav kingdom-mobile-nav" aria-label={ar ? "أقسام المملكة" : "Kingdom sections"}>
           {[
-            ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"],
-            ["strategy-academy", ar ? "أكاديمية الاستراتيجيات" : "Strategy Academy"],
-            ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"],
-            ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"],
-            ["battle-tactics", ar ? "تكتيكات المعارك" : "Battle Tactics"],
-            ["deck-doctor", ar ? "طبيب التشكيلات" : "Deck Doctor"],
-            ["card-mastery", ar ? "إتقان البطاقات" : "Card Mastery"],
-            ["pro-training", ar ? "التدريب الاحترافي" : "Pro Training"]
-          ].map(([page, label]) => <a key={page} href={"#" + page} onClick={() => setMobile(false)} aria-current={activePage === page ? "page" : undefined}>{label}</a>)}
+            { label: t.nav[0], links: [["decks", ar ? "مكتبة التشكيلات" : "Deck Library"], ["builder", ar ? "منشئ التشكيلات" : "Deck Builder"], ["deck-doctor", ar ? "طبيب التشكيلات" : "Deck Doctor"], ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"], ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"]] },
+            { label: t.nav[1], links: [["strategy-academy", ar ? "دروس الاستراتيجيات" : "Strategy Lessons"], ["battle-tactics", ar ? "تكتيكات المعارك" : "Battle Tactics"], ["card-mastery", ar ? "إتقان البطاقات" : "Card Mastery"], ["pro-training", ar ? "التدريب الاحترافي" : "Pro Training"], ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"]] },
+            { label: t.nav[2], links: [["arena", ar ? "دليل الأكاديمية" : "Arena Guide"], ["arena-roadmap", ar ? "خارطة الساحات" : "Arena Roadmap"]] },
+            { label: t.nav[3], links: [["cards", ar ? "موسوعة البطاقات" : "Card Encyclopedia"]] },
+            { label: t.nav[4], links: [["tools", ar ? "ملف اللاعب والمدرب" : "Player & Coach"], ["battle-analyzer", ar ? "محلل المعارك" : "Battle Analyzer"], ["matchup-simulator", ar ? "محاكي المواجهات" : "Matchup Simulator"]] }
+          ].map(group => (
+            <details className="kingdom-mobile-group" key={group.label}>
+              <summary>{group.label}<ChevronRight size={15} /></summary>
+              <div>{group.links.map(([page, label]) => <a key={page} href={`#${page}`} onClick={() => setMobile(false)}>{label}</a>)}</div>
+            </details>
+          ))}
         </nav>
       )}
 
-      <aside className="dashboard-sidebar">
-        <div className="sidebar-heading">
-          <div className="sidebar-heading-icon"><Crown size={19} /></div>
-          <div>
-            <strong>ROYale <b>ACADEMY</b></strong>
-            <small>{ar ? "مركز قيادة اللاعب" : "PLAYER COMMAND CENTER"}</small>
-          </div>
-        </div>
+      <div className="kingdom-backdrop" aria-hidden="true" />
 
-        <div className="sidebar-label">
-          {ar ? "القائمة الرئيسية" : "MAIN MENU"}
-        </div>
 
-        <a className={`sidebar-link ${activePage === "home" ? "active" : ""}`} href="#home">
-          <Crown size={18} />
-          <span>{ar ? "الرئيسية" : "Dashboard"}</span>
-        </a>
-
-        <a className={`sidebar-link ${activePage === "decks" ? "active" : ""}`} href="#decks">
-          <Swords size={18} />
-          <span>{ar ? "التشكيلات" : "Deck Library"}</span>
-        </a>
-
-        <a className={`sidebar-link ${activePage === "cards" ? "active" : ""}`} href="#cards">
-          <BookOpen size={18} />
-          <span>{ar ? "مكتبة البطاقات" : "Card Library"}</span>
-        </a>
-
-        <a className={`sidebar-link ${activePage === "guide" ? "active" : ""}`} href="#arena">
-          <Shield size={18} />
-          <span>{ar ? "دليل الأكاديمية" : "Academy Guide"}</span>
-        </a>
-
-        <a className={`sidebar-link ${activePage === "builder" ? "active" : ""}`} href="#builder">
-          <Plus size={18} />
-          <span>{ar ? "منشئ التشكيلات" : "Deck Builder"}</span>
-        </a>
-
-        <div className="sidebar-label">
-          {ar ? "أدوات اللاعب" : "PLAYER TOOLS"}
-        </div>
-
-        <a className={`sidebar-link ${activePage === "tools" ? "active" : ""}`} href="#tools">
-          <UserRound size={18} />
-          <span>{ar ? "ملف اللاعب والمدرب" : "Player & AI Coach"}</span>
-        </a>
-
-        <a className={`sidebar-link ${activePage === "battle-analyzer" ? "active" : ""}`} href="#battle-analyzer">
-          <Trophy size={18} />
-          <span>{ar ? "محلل المعارك" : "Battle Analyzer"}</span>
-        </a>
-
-        <a className={`sidebar-link ${activePage === "matchup-simulator" ? "active" : ""}`}href="#matchup-simulator">
-          <Swords size={18} />
-          <span>{ar ? "محاكي المواجهات" : "Matchup Simulator"}</span>
-        </a>
-
-        
-
-        <div className="sidebar-label">{ar ? "مركز الاستراتيجية" : "STRATEGY CENTER"}</div>
-        <a className={`sidebar-link ${activePage === "meta-intelligence" ? "active" : ""}`} href="#meta-intelligence"><Target size={18}/><span>{ar ? "ذكاء الميتا" : "Meta Intelligence"}</span></a>
-        <a className={`sidebar-link ${activePage === "strategy-academy" ? "active" : ""}`} href="#strategy-academy"><BookOpen size={18}/><span>{ar ? "أكاديمية الاستراتيجيات" : "Strategy Academy"}</span></a>
-        <a className={`sidebar-link ${activePage === "evolution-advisor" ? "active" : ""}`} href="#evolution-advisor"><Sparkles size={18}/><span>{ar ? "مستشار التطورات" : "Evolution Advisor"}</span></a>
-        <a className={`sidebar-link ${activePage === "deck-matchup-checker" ? "active" : ""}`} href="#deck-matchup-checker"><Swords size={18}/><span>{ar ? "فاحص المواجهات" : "Deck Matchup Checker"}</span></a>
-        <a className={`sidebar-link ${activePage === "battle-tactics" ? "active" : ""}`} href="#battle-tactics"><Swords size={18}/><span>{ar ? "تكتيكات المعارك" : "Battle Tactics"}</span></a>
-        <a className={`sidebar-link ${activePage === "deck-doctor" ? "active" : ""}`} href="#deck-doctor"><HeartPulse size={18}/><span>{ar ? "طبيب التشكيلات" : "Deck Doctor"}</span></a>
-        <a className={`sidebar-link ${activePage === "card-mastery" ? "active" : ""}`} href="#card-mastery"><BookOpen size={18}/><span>{ar ? "إتقان البطاقات" : "Card Mastery"}</span></a>
-        <a className={`sidebar-link ${activePage === "pro-training" ? "active" : ""}`} href="#pro-training"><Trophy size={18}/><span>{ar ? "التدريب الاحترافي" : "Pro Training"}</span></a>
-
-        <details className="sidebar-help">
-          <summary>{ar ? "شرح القوائم وكيفية استخدامها" : "How to use each menu"}</summary>
-          <div className="sidebar-help-content">
-            <p><strong>{ar ? "الرئيسية:" : "Home:"}</strong> {ar ? "نظرة عامة وروابط سريعة إلى أهم أقسام الأكاديمية." : "Overview and quick links to the academy's main areas."}</p>
-            <p><strong>{ar ? "التشكيلات:" : "Deck Library:"}</strong> {ar ? "استعرض التشكيلات الجاهزة، ثم افتح أي تشكيلة لتجربتها أو تعديلها." : "Browse ready-made decks and load one to try or edit."}</p>
-            <p><strong>{ar ? "مكتبة البطاقات:" : "Card Library:"}</strong> {ar ? "ابحث عن البطاقات وتعرّف على تكلفتها وندرتها ودورها." : "Search cards and review their cost, rarity and role."}</p>
-            <p><strong>{ar ? "دليل الأكاديمية:" : "Academy Guide:"}</strong> {ar ? "تعرف على أساسيات اللعب ومفاهيم التقدم في الساحات." : "Learn core gameplay concepts and arena progression."}</p>
-            <p><strong>{ar ? "منشئ التشكيلات:" : "Deck Builder:"}</strong> {ar ? "اختر ثماني بطاقات، راقب متوسط الإكسير، ثم حلّل تشكيلتك واحفظها." : "Choose eight cards, check average elixir, analyze and save your deck."}</p>
-            <p><strong>{ar ? "ملف اللاعب والمدرب:" : "Player & AI Coach:"}</strong> {ar ? "ابحث عن ملف لاعب باستخدام رمزه، أو اطرح سؤالاً على المدرب." : "Look up a player by tag or ask the strategy coach a question."}</p>
-            <p><strong>{ar ? "محلل المعارك:" : "Battle Analyzer:"}</strong> {ar ? "راجع بيانات المعارك المتاحة لفهم نتائجك وأدائك." : "Review available battle data to understand your performance."}</p>
-            <p><strong>{ar ? "محاكي المواجهات:" : "Matchup Simulator:"}</strong> {ar ? "تدرّب على مواجهة تشكيلات أخرى وافهم خيارات الرد المناسبة." : "Practice against other deck archetypes and explore responses."}</p>
-            <p><strong>{ar ? "ذكاء الميتا:" : "Meta Intelligence:"}</strong> {ar ? "تصفح تشكيلات كاملة من ثماني بطاقات حسب أسلوب اللعب وحمّلها إلى المنشئ." : "Browse full eight-card archetypes by play style and load them into the builder."}</p>
-            <p><strong>{ar ? "أكاديمية الاستراتيجيات:" : "Strategy Academy:"}</strong> {ar ? "افتح الدروس المصنفة وشاهد الفيديوهات لتطوير قراراتك." : "Open categorized lessons and watch videos to improve your decisions."}</p>
-            <p><strong>{ar ? "مستشار التطورات:" : "Evolution Advisor:"}</strong> {ar ? "اختر أسلوب لعبك وبطاقة التطور للحصول على اقتراح إرشادي." : "Choose your play style and an evolution card for guidance."}</p>
-            <p><strong>{ar ? "فاحص المواجهات:" : "Deck Matchup Checker:"}</strong> {ar ? "قارن تشكيلتك بتشكيلة خصم وافحص نقاط القوة والضعف بصورة إرشادية." : "Compare your deck with an opponent archetype and review indicative strengths and weaknesses."}</p>
-            <p><strong>{ar ? "تكتيكات المعارك:" : "Battle Tactics:"}</strong> {ar ? "تعلم خطط الهجوم والدفاع والتعامل مع التهديدات الشائعة." : "Learn attack, defense and common threat response playbooks."}</p>
-            <p><strong>{ar ? "طبيب التشكيلات:" : "Deck Doctor:"}</strong> {ar ? "افحص تشكيلتك وعدّل بطاقاتها ثم انقلها إلى المنشئ." : "Review and edit your deck, then load it into the builder."}</p>
-            <p><strong>{ar ? "إتقان البطاقات:" : "Card Mastery:"}</strong> {ar ? "استعرض طريقة استخدام البطاقات ونقاط القوة والضعف والتآزر." : "Explore card usage, strengths, weaknesses and synergies."}</p>
-            <p><strong>{ar ? "التدريب الاحترافي:" : "Pro Training:"}</strong> {ar ? "حل سيناريوهات تفاعلية وتعلم من شرح الإجابات." : "Solve interactive scenarios and learn from answer explanations."}</p>
-          </div>
-        </details>
-        <div className="sidebar-bottom">
-          <div className="sidebar-mini-logo"><Crown size={22} /></div>
-          <strong>ROYALE ACADEMY</strong>
-          <small>DESIGNED BY LOST</small>
-          <div className="sidebar-version">STRATEGY • SKILL • VICTORY</div>
-        </div>
-      </aside>
 
       <main>
         <section className="dashboard-home" id="home">
@@ -782,29 +685,36 @@ function App() {
                 <Zap size={20} />
               </div>
 
-              <div className="dashboard-quick-grid">
-                <a href="#builder" className="dashboard-quick-link">
-                  <span><Plus size={20} /></span>
-                  <strong>{ar ? "منشئ التشكيلات" : "Deck Builder"}</strong>
-                  <small>{ar ? "أنشئ تشكيلتك" : "Create your deck"}</small>
+              <div className="dashboard-quick-grid kingdom-portals">
+                <a href="#decks" className="dashboard-quick-link kingdom-portal portal-decks">
+                  <span><Swords size={21} /></span>
+                  <strong>{ar ? "مختبر التشكيلات" : "Deck Lab"}</strong>
+                  <small>{ar ? "ابنِ تشكيلتك وطوّرها" : "Build, refine and save decks"}</small>
+                  <i>{ar ? "ادخل المختبر" : "ENTER LAB"} <ChevronRight size={12} /></i>
                 </a>
-
-                <a href="#cards" className="dashboard-quick-link">
-                  <span><BookOpen size={20} /></span>
-                  <strong>{ar ? "مكتبة البطاقات" : "Card Library"}</strong>
-                  <small>{ar ? "اكتشف البطاقات" : "Explore cards"}</small>
+                <a href="#strategy-academy" className="dashboard-quick-link kingdom-portal portal-academy">
+                  <span><BookOpen size={21} /></span>
+                  <strong>{ar ? "الأكاديمية" : "Academy"}</strong>
+                  <small>{ar ? "تعلم أسرار اللعب" : "Master tactics and timing"}</small>
+                  <i>{ar ? "ابدأ التعلم" : "START LEARNING"} <ChevronRight size={12} /></i>
                 </a>
-
-                <a href="#tools" className="dashboard-quick-link">
-                  <span><UserRound size={20} /></span>
-                  <strong>{ar ? "ملف اللاعب" : "Player Profile"}</strong>
-                  <small>{ar ? "تابع إحصائياتك" : "View your stats"}</small>
+                <a href="#arena-roadmap" className="dashboard-quick-link kingdom-portal portal-arenas">
+                  <span><Shield size={21} /></span>
+                  <strong>{ar ? "عالم الساحات" : "Arena World"}</strong>
+                  <small>{ar ? "استكشف طريق الكؤوس" : "Explore the trophy road"}</small>
+                  <i>{ar ? "استكشف الساحات" : "EXPLORE ARENAS"} <ChevronRight size={12} /></i>
                 </a>
-
-                <a href="#battle-analyzer" className="dashboard-quick-link">
-                  <span><Trophy size={20} /></span>
-                  <strong>{ar ? "محلل المعارك" : "Battle Analyzer"}</strong>
-                  <small>{ar ? "حلّل أداءك" : "Analyze battles"}</small>
+                <a href="#cards" className="dashboard-quick-link kingdom-portal portal-cards">
+                  <span><Star size={21} /></span>
+                  <strong>{ar ? "موسوعة البطاقات" : "Card Codex"}</strong>
+                  <small>{ar ? "اكتشف قدرات البطاقات" : "Discover every card"}</small>
+                  <i>{ar ? "افتح الموسوعة" : "OPEN CODEX"} <ChevronRight size={12} /></i>
+                </a>
+                <a href="#battle-analyzer" className="dashboard-quick-link kingdom-portal portal-battle">
+                  <span><Trophy size={21} /></span>
+                  <strong>{ar ? "مركز المعارك" : "Battle Hub"}</strong>
+                  <small>{ar ? "حلل وواجه وتدرّب" : "Analyze, match and improve"}</small>
+                  <i>{ar ? "ادخل ساحة القتال" : "ENTER BATTLE HUB"} <ChevronRight size={12} /></i>
                 </a>
               </div>
             </div>
