@@ -4,7 +4,7 @@ import {
   Swords, Crown, Shield, Sparkles, Search, Menu, X, Globe2,
   ChevronRight, Zap, Trophy, Target, BookOpen, WandSparkles,
   ExternalLink, Plus, Trash2, Copy, Check, UserRound, Star,
-  Heart, Info, Bookmark, BookmarkCheck
+  Heart, HeartPulse, Info, Bookmark, BookmarkCheck
 } from "lucide-react";
 import { cards, sampleDecks } from "./data";
 import PlayerProfile from "./PlayerProfile";
@@ -13,6 +13,7 @@ import MatchupSimulator from "./MatchupSimulator";
 import { MetaIntelligence, StrategyAcademy, EvolutionAdvisor, DeckMatchupChecker } from "./AcademyFeatures";
 import CardImage from "./CardImage";
 import ArenaRoadmap from "./ArenaRoadmap";
+import { BattleTactics, DeckDoctor, CardMastery, ProTraining } from "./AdvancedAcademy";
 
 type Lang = "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -211,7 +212,11 @@ function App() {
       "/meta-intelligence": "meta-intelligence",
       "/strategy-academy": "strategy-academy",
       "/evolution-advisor": "evolution-advisor",
-      "/deck-matchup-checker": "deck-matchup-checker"
+      "/deck-matchup-checker": "deck-matchup-checker",
+      "/battle-tactics": "battle-tactics",
+      "/deck-doctor": "deck-doctor",
+      "/card-mastery": "card-mastery",
+      "/pro-training": "pro-training"
     };
     const normalizedPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
     return routes[normalizedPath] || "home";
@@ -227,7 +232,11 @@ function App() {
       "meta-intelligence": "/meta-intelligence",
       "strategy-academy": "/strategy-academy",
       "evolution-advisor": "/evolution-advisor",
-      "deck-matchup-checker": "/deck-matchup-checker"
+      "deck-matchup-checker": "/deck-matchup-checker",
+      "battle-tactics": "/battle-tactics",
+      "deck-doctor": "/deck-doctor",
+      "card-mastery": "/card-mastery",
+      "pro-training": "/pro-training"
     };
     const path = routes[page] || "/";
     if (window.location.pathname !== path) window.history.pushState({}, "", path);
@@ -262,7 +271,9 @@ function App() {
         "meta-intelligence": "meta-intelligence",
         "strategy-academy": "strategy-academy",
         "evolution-advisor": "evolution-advisor",
-        "deck-matchup-checker": "deck-matchup-checker"
+        "deck-matchup-checker": "deck-matchup-checker",
+        "battle-tactics": "battle-tactics", "deck-doctor": "deck-doctor",
+        "card-mastery": "card-mastery", "pro-training": "pro-training"
       };
       if (!pages[id]) return;
       event.preventDefault();
@@ -575,7 +586,11 @@ function App() {
             ["meta-intelligence", ar ? "ذكاء الميتا" : "Meta Intelligence"],
             ["strategy-academy", ar ? "أكاديمية الاستراتيجيات" : "Strategy Academy"],
             ["evolution-advisor", ar ? "مستشار التطورات" : "Evolution Advisor"],
-            ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"]
+            ["deck-matchup-checker", ar ? "فاحص المواجهات" : "Deck Matchup Checker"],
+            ["battle-tactics", ar ? "تكتيكات المعارك" : "Battle Tactics"],
+            ["deck-doctor", ar ? "طبيب التشكيلات" : "Deck Doctor"],
+            ["card-mastery", ar ? "إتقان البطاقات" : "Card Mastery"],
+            ["pro-training", ar ? "التدريب الاحترافي" : "Pro Training"]
           ].map(([page, label]) => <a key={page} href={"#" + page} onClick={() => setMobile(false)} aria-current={activePage === page ? "page" : undefined}>{label}</a>)}
         </nav>
       )}
@@ -644,6 +659,10 @@ function App() {
         <a className={`sidebar-link ${activePage === "strategy-academy" ? "active" : ""}`} href="#strategy-academy"><BookOpen size={18}/><span>{ar ? "أكاديمية الاستراتيجيات" : "Strategy Academy"}</span></a>
         <a className={`sidebar-link ${activePage === "evolution-advisor" ? "active" : ""}`} href="#evolution-advisor"><Sparkles size={18}/><span>{ar ? "مستشار التطورات" : "Evolution Advisor"}</span></a>
         <a className={`sidebar-link ${activePage === "deck-matchup-checker" ? "active" : ""}`} href="#deck-matchup-checker"><Swords size={18}/><span>{ar ? "فاحص المواجهات" : "Deck Matchup Checker"}</span></a>
+        <a className={`sidebar-link ${activePage === "battle-tactics" ? "active" : ""}`} href="#battle-tactics"><Swords size={18}/><span>{ar ? "تكتيكات المعارك" : "Battle Tactics"}</span></a>
+        <a className={`sidebar-link ${activePage === "deck-doctor" ? "active" : ""}`} href="#deck-doctor"><HeartPulse size={18}/><span>{ar ? "طبيب التشكيلات" : "Deck Doctor"}</span></a>
+        <a className={`sidebar-link ${activePage === "card-mastery" ? "active" : ""}`} href="#card-mastery"><BookOpen size={18}/><span>{ar ? "إتقان البطاقات" : "Card Mastery"}</span></a>
+        <a className={`sidebar-link ${activePage === "pro-training" ? "active" : ""}`} href="#pro-training"><Trophy size={18}/><span>{ar ? "التدريب الاحترافي" : "Pro Training"}</span></a>
 
         <details className="sidebar-help">
           <summary>{ar ? "شرح القوائم وكيفية استخدامها" : "How to use each menu"}</summary>
@@ -660,6 +679,10 @@ function App() {
             <p><strong>{ar ? "أكاديمية الاستراتيجيات:" : "Strategy Academy:"}</strong> {ar ? "افتح الدروس المصنفة وشاهد الفيديوهات لتطوير قراراتك." : "Open categorized lessons and watch videos to improve your decisions."}</p>
             <p><strong>{ar ? "مستشار التطورات:" : "Evolution Advisor:"}</strong> {ar ? "اختر أسلوب لعبك وبطاقة التطور للحصول على اقتراح إرشادي." : "Choose your play style and an evolution card for guidance."}</p>
             <p><strong>{ar ? "فاحص المواجهات:" : "Deck Matchup Checker:"}</strong> {ar ? "قارن تشكيلتك بتشكيلة خصم وافحص نقاط القوة والضعف بصورة إرشادية." : "Compare your deck with an opponent archetype and review indicative strengths and weaknesses."}</p>
+            <p><strong>{ar ? "تكتيكات المعارك:" : "Battle Tactics:"}</strong> {ar ? "تعلم خطط الهجوم والدفاع والتعامل مع التهديدات الشائعة." : "Learn attack, defense and common threat response playbooks."}</p>
+            <p><strong>{ar ? "طبيب التشكيلات:" : "Deck Doctor:"}</strong> {ar ? "افحص تشكيلتك وعدّل بطاقاتها ثم انقلها إلى المنشئ." : "Review and edit your deck, then load it into the builder."}</p>
+            <p><strong>{ar ? "إتقان البطاقات:" : "Card Mastery:"}</strong> {ar ? "استعرض طريقة استخدام البطاقات ونقاط القوة والضعف والتآزر." : "Explore card usage, strengths, weaknesses and synergies."}</p>
+            <p><strong>{ar ? "التدريب الاحترافي:" : "Pro Training:"}</strong> {ar ? "حل سيناريوهات تفاعلية وتعلم من شرح الإجابات." : "Solve interactive scenarios and learn from answer explanations."}</p>
           </div>
         </details>
         <div className="sidebar-bottom">
@@ -1279,6 +1302,10 @@ function App() {
         <StrategyAcademy lang={lang} />
         <EvolutionAdvisor lang={lang} />
         <DeckMatchupChecker lang={lang} currentDeck={deck} />
+        <BattleTactics lang={lang} />
+        <DeckDoctor lang={lang} currentDeck={deck} />
+        <CardMastery lang={lang} />
+        <ProTraining lang={lang} />
 
         <section className="section tools-section" id="tools">
           <div className="section-heading">
