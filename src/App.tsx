@@ -578,11 +578,11 @@ function App() {
         </a>
         <div className="sidebar-label">{ar ? "الأقسام الرئيسية" : "MAIN SECTIONS"}</div>
         {navGroups.map((group, index) => (
-          <details className="sidebar-nav-group" key={group.label} open={group.links.some(([page]) => activePage === page)}>
+          <details className="sidebar-nav-group" key={group.label} open={group.links.some(([page]) => activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide"))}>
             <summary><group.icon size={18} /><span>{group.label}</span><ChevronRight className="sidebar-chevron" size={15} /></summary>
             <div className="sidebar-submenu">
               {group.links.map(([page, label]) => (
-                <a key={page} className={activePage === page ? "active" : ""} href={`#${page}`}>{label}</a>
+                <a key={page} className={activePage === page || ((page === "arena" || page === "arena-roadmap") && activePage === "guide") ? "active" : ""} href={`#${page}`}>{label}</a>
               ))}
             </div>
           </details>
