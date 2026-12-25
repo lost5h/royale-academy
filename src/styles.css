@@ -999,3 +999,235 @@ footer {
     display: none;
   }
 }
+
+/* =========================================
+   ROYALE ACADEMY — DASHBOARD LAYOUT V2
+   Layout refinement — LOST
+========================================= */
+
+:root {
+  --sidebar-width: 236px;
+  --dashboard-bg: #090713;
+  --dashboard-panel: #130f22;
+  --dashboard-border: rgba(190, 157, 255, .13);
+  --dashboard-accent: #a77bff;
+}
+
+/* Main application layout */
+.app {
+  min-height: 100vh;
+  background: var(--dashboard-bg);
+}
+
+.topbar {
+  height: 78px;
+  width: 100%;
+  padding: 0 30px;
+  background: rgba(13, 10, 24, .94);
+  border-bottom: 1px solid var(--dashboard-border);
+  backdrop-filter: blur(22px);
+  z-index: 30;
+}
+
+/* Sidebar refinement */
+.dashboard-sidebar {
+  width: var(--sidebar-width);
+  top: 78px;
+  padding: 25px 14px 18px;
+  gap: 8px;
+  background:
+    linear-gradient(180deg, rgba(23, 16, 39, .98), rgba(12, 9, 22, .99));
+  border-color: var(--dashboard-border);
+}
+
+.sidebar-label {
+  margin: 17px 11px 8px;
+  color: #8877a5;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.sidebar-link {
+  position: relative;
+  min-height: 43px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #a99dbd;
+  font-size: 11px;
+  transition: .22s ease;
+}
+
+.sidebar-link span {
+  width: 23px;
+  font-size: 17px;
+  color: #a77bff;
+}
+
+.sidebar-link:hover {
+  background: rgba(167, 123, 255, .08);
+  border-color: rgba(167, 123, 255, .12);
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.sidebar-link.active {
+  color: #fff;
+  background: linear-gradient(
+    100deg,
+    rgba(167, 123, 255, .2),
+    rgba(167, 123, 255, .04)
+  );
+  border-color: rgba(167, 123, 255, .17);
+}
+
+.sidebar-bottom {
+  padding: 18px 11px 8px;
+  border-color: var(--dashboard-border);
+}
+
+.sidebar-mini-logo {
+  box-shadow: 0 7px 22px rgba(130, 80, 220, .25);
+}
+
+/* Main content spacing */
+.app:not(.rtl) main,
+.app:not(.rtl) > footer {
+  margin-left: var(--sidebar-width);
+}
+
+.app.rtl main,
+.app.rtl > footer {
+  margin-right: var(--sidebar-width);
+}
+
+/* Hero dashboard area */
+.hero {
+  max-width: 1450px;
+  min-height: 490px;
+  padding: 65px 5% 55px;
+}
+
+.hero h1 {
+  font-size: clamp(54px, 6vw, 78px);
+}
+
+.hero-art {
+  transform: scale(.94);
+}
+
+/* Dashboard sections */
+.section {
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: 58px 5% 65px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.section-heading p {
+  max-width: 560px;
+  line-height: 1.8;
+}
+
+.stat-strip {
+  max-width: 1350px;
+  margin-inline: auto;
+}
+
+/* Consistent panel appearance */
+.feature-card,
+.deck-card,
+.card-library-panel,
+.builder-main,
+.deck-sidebar,
+.tool-panel,
+.battle-analyzer-panel {
+  border-radius: 15px;
+  border-color: var(--dashboard-border);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .17);
+}
+
+.feature-card,
+.deck-card,
+.tool-panel,
+.card-library-panel,
+.builder-main,
+.deck-sidebar {
+  min-width: 0;
+}
+
+/* Footer */
+.app > footer {
+  padding: 30px 5%;
+  border-top: 1px solid var(--dashboard-border);
+  background: rgba(10, 7, 18, .92);
+}
+
+/* Right-to-left layout */
+.app.rtl .dashboard-sidebar {
+  left: auto;
+  right: 0;
+  border-left: 1px solid var(--dashboard-border);
+  border-right: 0;
+}
+
+.app.rtl .sidebar-link:hover {
+  transform: translateX(-2px);
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .dashboard-sidebar {
+    display: none;
+  }
+
+  .app:not(.rtl) main,
+  .app:not(.rtl) > footer,
+  .app.rtl main,
+  .app.rtl > footer {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .topbar {
+    padding: 0 4%;
+  }
+
+  .section {
+    padding: 45px 5% 52px;
+  }
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    height: 66px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 55px;
+  }
+
+  .hero-art {
+    transform: scale(.9);
+  }
+
+  .section {
+    padding: 38px 5% 45px;
+  }
+
+  .section-heading {
+    margin-bottom: 19px;
+  }
+
+  .app > footer {
+    padding: 25px 5%;
+  }
+}
