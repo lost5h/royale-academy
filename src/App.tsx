@@ -631,6 +631,23 @@ function App() {
         <a className={`sidebar-link ${activePage === "evolution-advisor" ? "active" : ""}`} href="#evolution-advisor"><Sparkles size={18}/><span>{ar ? "مستشار التطورات" : "Evolution Advisor"}</span></a>
         <a className={`sidebar-link ${activePage === "deck-matchup-checker" ? "active" : ""}`} href="#deck-matchup-checker"><Swords size={18}/><span>{ar ? "فاحص المواجهات" : "Deck Matchup Checker"}</span></a>
 
+        <details className="sidebar-help">
+          <summary>{ar ? "شرح القوائم وكيفية استخدامها" : "How to use each menu"}</summary>
+          <div className="sidebar-help-content">
+            <p><strong>{ar ? "الرئيسية:" : "Home:"}</strong> {ar ? "نظرة عامة وروابط سريعة إلى أهم أقسام الأكاديمية." : "Overview and quick links to the academy's main areas."}</p>
+            <p><strong>{ar ? "التشكيلات:" : "Deck Library:"}</strong> {ar ? "استعرض التشكيلات الجاهزة، ثم افتح أي تشكيلة لتجربتها أو تعديلها." : "Browse ready-made decks and load one to try or edit."}</p>
+            <p><strong>{ar ? "مكتبة البطاقات:" : "Card Library:"}</strong> {ar ? "ابحث عن البطاقات وتعرّف على تكلفتها وندرتها ودورها." : "Search cards and review their cost, rarity and role."}</p>
+            <p><strong>{ar ? "دليل الأكاديمية:" : "Academy Guide:"}</strong> {ar ? "تعرف على أساسيات اللعب ومفاهيم التقدم في الساحات." : "Learn core gameplay concepts and arena progression."}</p>
+            <p><strong>{ar ? "منشئ التشكيلات:" : "Deck Builder:"}</strong> {ar ? "اختر ثماني بطاقات، راقب متوسط الإكسير، ثم حلّل تشكيلتك واحفظها." : "Choose eight cards, check average elixir, analyze and save your deck."}</p>
+            <p><strong>{ar ? "ملف اللاعب والمدرب:" : "Player & AI Coach:"}</strong> {ar ? "ابحث عن ملف لاعب باستخدام رمزه، أو اطرح سؤالاً على المدرب." : "Look up a player by tag or ask the strategy coach a question."}</p>
+            <p><strong>{ar ? "محلل المعارك:" : "Battle Analyzer:"}</strong> {ar ? "راجع بيانات المعارك المتاحة لفهم نتائجك وأدائك." : "Review available battle data to understand your performance."}</p>
+            <p><strong>{ar ? "محاكي المواجهات:" : "Matchup Simulator:"}</strong> {ar ? "تدرّب على مواجهة تشكيلات أخرى وافهم خيارات الرد المناسبة." : "Practice against other deck archetypes and explore responses."}</p>
+            <p><strong>{ar ? "ذكاء الميتا:" : "Meta Intelligence:"}</strong> {ar ? "تصفح تشكيلات كاملة من ثماني بطاقات حسب أسلوب اللعب وحمّلها إلى المنشئ." : "Browse full eight-card archetypes by play style and load them into the builder."}</p>
+            <p><strong>{ar ? "أكاديمية الاستراتيجيات:" : "Strategy Academy:"}</strong> {ar ? "افتح الدروس المصنفة وشاهد الفيديوهات لتطوير قراراتك." : "Open categorized lessons and watch videos to improve your decisions."}</p>
+            <p><strong>{ar ? "مستشار التطورات:" : "Evolution Advisor:"}</strong> {ar ? "اختر أسلوب لعبك وبطاقة التطور للحصول على اقتراح إرشادي." : "Choose your play style and an evolution card for guidance."}</p>
+            <p><strong>{ar ? "فاحص المواجهات:" : "Deck Matchup Checker:"}</strong> {ar ? "قارن تشكيلتك بتشكيلة خصم وافحص نقاط القوة والضعف بصورة إرشادية." : "Compare your deck with an opponent archetype and review indicative strengths and weaknesses."}</p>
+          </div>
+        </details>
         <div className="sidebar-bottom">
           <div className="sidebar-mini-logo"><Crown size={22} /></div>
           <strong>ROYALE ACADEMY</strong>
