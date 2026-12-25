@@ -11,6 +11,7 @@ import {
   AlertTriangle
 } from "lucide-react";
 import { cards } from "./data";
+import CardImage from "./CardImage";
 
 type SavedDeck = {
   id: string;
@@ -234,6 +235,18 @@ export default function MatchupSimulator({
               </select>
             </label>
           ))}
+        </div>
+
+        <div className="matchup-card-preview">
+          {names.filter(Boolean).map(name => {
+            const card = cards.find(item => item.name === name);
+            return card ? (
+              <div className="matchup-card-preview-item" key={name} title={ar ? card.ar : card.name}>
+                <CardImage name={name} className="matchup-card-preview-image" />
+                <small>{ar ? card.ar : card.name}</small>
+              </div>
+            ) : null;
+          })}
         </div>
 
         <div className="matchup-team-footer">
