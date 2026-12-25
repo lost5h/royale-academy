@@ -12,7 +12,7 @@ export async function onRequestGet({ request, env }) {
 
   try {
     const tag = encodeURIComponent("#" + rawTag.toUpperCase());
-    const upstream = await fetch(`https://api.clashroyale.com/v1/players/${tag}`, {
+    const upstream = await fetch(`https://proxy.royaleapi.dev/v1/players/${tag}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }
     });
     const data = await upstream.json();
