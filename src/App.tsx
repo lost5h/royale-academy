@@ -246,15 +246,159 @@ useEffect(() => {
 
 
     <main>
-      <section className="hero" id="home">
-        <div className="hero-bg-orb orb-one" /><div className="hero-bg-orb orb-two" />
-        <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot" />{t.heroKicker}</div><h1>{ar ? <>سيطر على<br /><em>الساحة.</em></> : <>Master the<br /><em>Arena.</em></>}</h1><p>{t.heroText}</p>
-          <div className="hero-buttons"><a className="btn-primary" href="#decks"><Swords size={17} />{t.explore}</a><a className="btn-secondary" href="#builder">{t.analyze}<ChevronRight size={16} /></a></div>
-          <div className="hero-proof"><div className="proof-avatars"><span>👑</span><span>⚔️</span><span>🏆</span></div><span>{t.live}</span></div>
+      <section className="dashboard-home" id="home">
+  <div className="dashboard-welcome">
+    <div>
+      <div className="eyebrow">
+        <span className="eyebrow-dot" />
+        {ar ? "مركز قيادة اللاعب" : "PLAYER COMMAND CENTER"}
+      </div>
+
+      <h1>
+        {ar ? <>مرحباً بك في<br /><em>الأكاديمية.</em></> : <>Welcome to<br /><em>the Academy.</em></>}
+      </h1>
+
+      <p>
+        {ar
+          ? "تابع تقدمك، طوّر تشكيلاتك، واستعد لمعركتك القادمة."
+          : "Track your progress, refine your decks, and prepare for your next battle."}
+      </p>
+
+      <div className="dashboard-welcome-actions">
+        <a className="btn-primary" href="#builder">
+          <Swords size={16} />
+          {ar ? "أنشئ تشكيلة" : "Build a deck"}
+        </a>
+        <a className="btn-secondary" href="#cards">
+          <BookOpen size={16} />
+          {ar ? "استكشف البطاقات" : "Explore cards"}
+        </a>
+      </div>
+    </div>
+
+    <div className="dashboard-emblem">
+      <div className="dashboard-emblem-ring">
+        <Crown size={76} />
+      </div>
+      <span>ROYALE ACADEMY</span>
+      <small>STRATEGY • SKILL • VICTORY</small>
+    </div>
+  </div>
+
+  <div className="dashboard-stats">
+    <div className="dashboard-stat">
+      <span className="dashboard-stat-icon"><Swords size={19} /></span>
+      <div>
+        <strong>{savedDecks.length}</strong>
+        <small>{ar ? "تشكيلات محفوظة" : "Saved decks"}</small>
+      </div>
+    </div>
+
+    <div className="dashboard-stat">
+      <span className="dashboard-stat-icon"><Heart size={19} /></span>
+      <div>
+        <strong>{favoriteCards.length}</strong>
+        <small>{ar ? "بطاقات مفضلة" : "Favorite cards"}</small>
+      </div>
+    </div>
+
+    <div className="dashboard-stat">
+      <span className="dashboard-stat-icon"><Target size={19} /></span>
+      <div>
+        <strong>{deck.length}/8</strong>
+        <small>{ar ? "بطاقات تشكيلتك الحالية" : "Current deck cards"}</small>
+      </div>
+    </div>
+
+    <div className="dashboard-stat">
+      <span className="dashboard-stat-icon"><BookOpen size={19} /></span>
+      <div>
+        <strong>{cards.length}</strong>
+        <small>{ar ? "بطاقات في المكتبة" : "Cards in library"}</small>
+      </div>
+    </div>
+  </div>
+
+  <div className="dashboard-home-grid">
+    <div className="dashboard-quick-panel">
+      <div className="dashboard-panel-heading">
+        <div>
+          <span>{ar ? "ابدأ من هنا" : "GET STARTED"}</span>
+          <h3>{ar ? "الوصول السريع" : "Quick Access"}</h3>
         </div>
-        <div className="hero-art"><div className="arena-ring ring-a" /><div className="arena-ring ring-b" /><div className="hero-card card-back">⚡<small>ELIXIR</small></div><div className="hero-card card-front"><div className="card-shine" /><span className="hero-crown">♛</span><div className="hero-knight">🛡️</div><strong>ROYAL<br />STRATEGY</strong><small>LEGENDARY GUIDE</small><span className="card-cost">4</span></div><div className="floating-stat stat-top"><Zap size={15} /><span>SMART<br /><b>STRATEGY</b></span></div><div className="floating-stat stat-bottom"><Trophy size={17} /><span>CLIMB<br /><b>THE LADDER</b></span></div></div>
-      </section>
-      <section className="stat-strip">{t.stats.map((stat, index) => <div className="stat-item" key={index}><strong>{stat[0]}</strong><span>{stat[1]}</span></div>)}</section>
+        <Zap size={20} />
+      </div>
+
+      <div className="dashboard-quick-grid">
+        <a href="#builder" className="dashboard-quick-link">
+          <span><Plus size={20} /></span>
+          <strong>{ar ? "منشئ التشكيلات" : "Deck Builder"}</strong>
+          <small>{ar ? "أنشئ تشكيلتك" : "Create your deck"}</small>
+        </a>
+
+        <a href="#cards" className="dashboard-quick-link">
+          <span><BookOpen size={20} /></span>
+          <strong>{ar ? "مكتبة البطاقات" : "Card Library"}</strong>
+          <small>{ar ? "اكتشف البطاقات" : "Explore cards"}</small>
+        </a>
+
+        <a href="#tools" className="dashboard-quick-link">
+          <span><UserRound size={20} /></span>
+          <strong>{ar ? "ملف اللاعب" : "Player Profile"}</strong>
+          <small>{ar ? "تابع إحصائياتك" : "View your stats"}</small>
+        </a>
+
+        <a href="#battle-analyzer" className="dashboard-quick-link">
+          <span><Trophy size={20} /></span>
+          <strong>{ar ? "محلل المعارك" : "Battle Analyzer"}</strong>
+          <small>{ar ? "حلّل أداءك" : "Analyze battles"}</small>
+        </a>
+      </div>
+    </div>
+
+    <div className="dashboard-recent-panel">
+      <div className="dashboard-panel-heading">
+        <div>
+          <span>{ar ? "مكتبتك الشخصية" : "YOUR COLLECTION"}</span>
+          <h3>{ar ? "آخر التشكيلات" : "Recent Decks"}</h3>
+        </div>
+        <a href="#decks">{ar ? "عرض الكل" : "Explore"} <ChevronRight size={15} /></a>
+      </div>
+
+      {savedDecks.length > 0 ? (
+        <div className="dashboard-recent-list">
+          {savedDecks.slice(0, 3).map(item => (
+            <button
+              className="dashboard-recent-item"
+              key={item.id}
+              onClick={() => useDeck(item.cards)}
+            >
+              <span className="dashboard-recent-emojis">
+                {item.cards.slice(0, 4).map(name => (
+                  <span key={name}>
+                    {cards.find(card => card.name === name)?.emoji || "🃏"}
+                  </span>
+                ))}
+              </span>
+              <span className="dashboard-recent-info">
+                <strong>{item.name}</strong>
+                <small>{item.cards.length} {ar ? "بطاقات" : "cards"}</small>
+              </span>
+              <ChevronRight size={17} />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="dashboard-empty">
+          <span><Swords size={27} /></span>
+          <strong>{ar ? "لا توجد تشكيلات محفوظة بعد" : "No saved decks yet"}</strong>
+          <p>{ar ? "أنشئ تشكيلتك الأولى وستظهر هنا." : "Build your first deck and it will appear here."}</p>
+          <a href="#builder">{ar ? "ابدأ الآن" : "Get started"} <ChevronRight size={14} /></a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
 
       <section className="section" id="arena"><div className="section-heading"><div><div className="eyebrow">{t.guide}</div><h2>{t.featuresTitle}</h2><p>{t.featuresSub}</p></div><span className="section-index">01 / ACADEMY</span></div>
         <div className="feature-grid">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <a className="feature-card" href={["#decks", "#cards", "#arena", "#tools"][index]} key={feature[0]}><div className="feature-top"><span className="feature-icon"><Icon size={21} /></span><span className="feature-number">0{index + 1}</span></div><div className="feature-emoji">{feature[2]}</div><h3>{feature[0]}</h3><p>{feature[1]}</p><span className="feature-link">{ar ? "اكتشف المزيد" : "EXPLORE"}<ChevronRight size={14} /></span></a>; })}</div>
