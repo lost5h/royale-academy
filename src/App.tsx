@@ -119,6 +119,57 @@ useEffect(() => {
 
   const selectedCards = useMemo(() => deck.map(n => cards.find(c => c.name === n)).filter(Boolean) as typeof cards, [deck]);
   const avg = selectedCards.length ? selectedCards.reduce((sum, card) => sum + card.elixir, 0) / selectedCards.length : 0;
+  const deckAnalysis = useMemo(() => {
+  const roles = selectedCards.map(card => card.role.toLowerCase());
+
+  const winConditions = roles.filter(role =>
+    role.includes("win condition")
+  ).length;
+
+  const spells = roles.filter(role =>
+    role.includes("spell")
+  ).length;
+
+  const airDefense = roles.filter(role =>
+    role.includes("air") ||
+    role.includes("ranged") ||
+    role.includes("anti-air")
+  ).length;
+
+  const buildings = roles.filter(role =>
+    role.includes("building")
+  ).length;
+
+  const cycleCards = selectedCards.filter(card => card.elixir <= 2).length;
+
+  const strengths = [];
+  const weaknesses = [];
+
+  if (winConditions > 0) strengths.push(ar ? "تمتلك شرط فوز واضحاً" : "Has a clear win condition");
+  else weaknesses.push(ar ? "لا تحتوي على شرط فوز واضح" : "No clear win condition");
+
+  if (airDefense >= 2) strengths.push(ar ? "دفاع جوي جيد" : "Good air defense");
+  else weaknesses.push(ar ? "الدفاع الجوي يحتاج إلى تحسين" : "Air defense needs improvement");
+
+  if (spells >= 2) strengths.push(ar ? "تنوع جيد في التعاويذ" : "Good spell coverage");
+  else weaknesses.push(ar ? "خيارات التعاويذ محدودة" : "Limited spell options");
+
+  if (cycleCards >= 2) strengths.push(ar ? "إمكانية تدوير سريعة" : "Good cycle potential");
+  else weaknesses.push(ar ? "دورة البطاقات بطيئة نسبياً" : "Relatively slow card cycle");
+
+  if (buildings === 0) weaknesses.push(ar ? "لا توجد مبانٍ دفاعية" : "No defensive building");
+
+  const score = Math.max(0, Math.min(100,
+    45 +
+    (winConditions > 0 ? 15 : 0) +
+    (airDefense >= 2 ? 15 : 0) +
+    (spells >= 2 ? 10 : 0) +
+    (cycleCards >= 2 ? 10 : 0) +
+    (buildings > 0 ? 5 : 0)
+  ));
+
+  return { strengths, weaknesses, score, winConditions, spells, airDefense, cycleCards };
+}, [selectedCards, ar]);
   const rarities = ["All", ...Array.from(new Set(cards.map(card => card.rarity)))];
   const matchesSearch = (card: (typeof cards)[number]) =>
     (card.name + " " + card.ar + " " + card.role).toLowerCase().includes(query.toLowerCase());
@@ -396,9 +447,90 @@ useEffect(() => {
           <a href="#builder">{ar ? "ابدأ الآن" : "Get started"} <ChevronRight size={14} /></a>
         </div>
       )}
-    </div>
-  </div>
-</section>
+              </aside>
+        </div>
+
+        <section className="deck-strategy-panel">
+          <div className="strategy-heading">
+            <div>
+              <div className="eyebrow">SMART DECK INTELLIGENCE</div>
+              <h3>{ar ? "تحليل استراتيجية التشكيلة" : "Deck Strategy Analyzer"}</h3>
+              <p>
+                {ar
+                  ? "تحليل تلقائي لنقاط القوة والضعف وتوازن البطاقات."
+                  : "Automatic analysis of deck balance, strengths and weaknesses."}
+              </p>
+            </div>
+            <div className="strategy-score">
+              <span>{ar ? "التقييم" : "SCORE"}</span>
+              <strong>{deck.length === 8 ? deckAnalysis.score : "--"}<small>/100</small></strong>
+            </div>
+          </div>
+
+          {deck.length < 8 ? (
+            <div className="strategy-empty">
+              <Sparkles size={25} />
+              <p>{ar ? "أكمل اختيار 8 بطاقات لبدء التحليل." : "Choose all 8 cards to unlock the analysis."}</p>
+              <span>{deck.length}/8</span>
+            </div>
+          ) : (
+            <>
+              <div className="strategy-metrics">
+                <div className="strategy-metric">
+                  <span>{ar ? "متوسط الإكسير" : "AVG ELIXIR"}</span>
+                  <strong>{avg.toFixed(1)}</strong>
+                  <Zap size={17} />
+                </div>
+                <div className="strategy-metric">
+                  <span>{ar ? "شروط الفوز" : "WIN CONDITIONS"}</span>
+                  <strong>{deckAnalysis.winConditions}</strong>
+                  <Target size={17} />
+                </div>
+                <div className="strategy-metric">
+                  <span>{ar ? "التعاويذ" : "SPELLS"}</span>
+                  <strong>{deckAnalysis.spells}</strong>
+                  <Sparkles size={17} />
+                </div>
+                <div className="strategy-metric">
+                  <span>{ar ? "الدفاع الجوي" : "AIR DEFENSE"}</span>
+                  <strong>{deckAnalysis.airDefense}</strong>
+                  <Shield size={17} />
+                </div>
+              </div>
+
+              <div className="strategy-results">
+                <div className="strategy-result-card">
+                  <h4><Check size={17} />{ar ? "نقاط القوة" : "STRENGTHS"}</h4>
+                  {deckAnalysis.strengths.map((item, index) => (
+                    <p key={index}><Check size={14} />{item}</p>
+                  ))}
+                </div>
+
+                <div className="strategy-result-card">
+                  <h4><Target size={17} />{ar ? "نقاط تحتاج للتحسين" : "AREAS TO IMPROVE"}</h4>
+                  {deckAnalysis.weaknesses.map((item, index) => (
+                    <p key={index}><Info size={14} />{item}</p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="strategy-advice">
+                <Sparkles size={19} />
+                <div>
+                  <strong>{ar ? "نصيحة استراتيجية" : "STRATEGY TIP"}</strong>
+                  <p>
+                    {deckAnalysis.score >= 85
+                      ? (ar ? "تشكيلة متوازنة مبدئياً. ركّز على التوقيت والتآزر بين البطاقات." : "A promising balanced deck. Focus on timing and card synergy.")
+                      : deckAnalysis.score >= 65
+                      ? (ar ? "تشكيلتك تمتلك أساساً جيداً، لكن حاول معالجة نقاط الضعف قبل اعتمادها." : "Your deck has a good foundation, but address its weaknesses.")
+                      : (ar ? "تحتاج التشكيلة إلى مراجعة. جرّب إضافة شرط فوز وتحسين خيارات الدفاع." : "Your deck needs review. Consider adding a win condition and improving defense.")}
+                  </p>
+                </div>
+              </div>
+            </>
+          )}
+        </section>
+      </section>
 
       <section className="section" id="arena"><div className="section-heading"><div><div className="eyebrow">{t.guide}</div><h2>{t.featuresTitle}</h2><p>{t.featuresSub}</p></div><span className="section-index">01 / ACADEMY</span></div>
         <div className="feature-grid">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <a className="feature-card" href={["#decks", "#cards", "#arena", "#tools"][index]} key={feature[0]}><div className="feature-top"><span className="feature-icon"><Icon size={21} /></span><span className="feature-number">0{index + 1}</span></div><div className="feature-emoji">{feature[2]}</div><h3>{feature[0]}</h3><p>{feature[1]}</p><span className="feature-link">{ar ? "اكتشف المزيد" : "EXPLORE"}<ChevronRight size={14} /></span></a>; })}</div>
