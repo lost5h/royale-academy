@@ -195,36 +195,56 @@ function App() {
   const [selectedCard, setSelectedCard] = useState<(typeof cards)[number] | null>(null);
   const [deckName, setDeckName] = useState("");
   const [saveMessage, setSaveMessage] = useState("");
-  const [activeSection, setActiveSection] = useState("home");
+  const pageFromPath = (path: string) => {
+    const routes: Record<string, string> = {
+      "/": "home",
+      "/decks": "decks",
+      "/cards": "cards",
+      "/deck-builder": "builder",
+      "/player": "tools",
+      "/battle-analyzer": "battle-analyzer",
+      "/matchup-simulator": "matchup-simulator"
+    };
+    return routes[path.replace(/\\/$/, "") || "/"] || "home";
+  };
+
+  const [activePage, setActivePage] = useState(() => pageFromPath(window.location.pathname));
+
+  const navigateTo = (page: string) => {
+    const routes: Record<string, string> = {
+      home: "/", decks: "/decks", cards: "/cards", builder: "/deck-builder",
+      tools: "/player", "battle-analyzer": "/battle-analyzer",
+      "matchup-simulator": "/matchup-simulator"
+    };
+    const path = routes[page] || "/";
+    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    setActivePage(page);
+    setMobile(false);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  };
 
   useEffect(() => {
-    const sections = [
-  "home",
-  "decks",
-  "cards",
-  "builder",
-  "tools",
-  "battle-analyzer",
-  "matchup-simulator"
-];
-
-    const updateActiveSection = () => {
-      let current = "home";
-
-      for (const id of sections) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= 150) {
-          current = id;
-        }
-      }
-
-      setActiveSection(current);
+    const handlePopState = () => setActivePage(pageFromPath(window.location.pathname));
+    const handleNavigation = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest("a[href^='#']") as HTMLAnchorElement | null;
+      if (!link) return;
+      const id = link.getAttribute("href")?.slice(1) || "";
+      const pages: Record<string, string> = {
+        home: "home", arena: "home", decks: "decks", cards: "cards",
+        builder: "builder", tools: "tools", "battle-analyzer": "battle-analyzer",
+        "matchup-simulator": "matchup-simulator"
+      };
+      if (!pages[id]) return;
+      event.preventDefault();
+      navigateTo(pages[id]);
     };
-
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    updateActiveSection();
-
-    return () => window.removeEventListener("scroll", updateActiveSection);
+    window.addEventListener("popstate", handlePopState);
+    document.addEventListener("click", handleNavigation);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      document.removeEventListener("click", handleNavigation);
+    };
   }, []);
 
   const t = copy[lang];
@@ -348,7 +368,7 @@ function App() {
 
   const useDeck = (names: string[]) => {
     setDeck(names.filter(name => cards.some(card => card.name === name)).slice(0, 8));
-    document.getElementById("builder")?.scrollIntoView({ behavior: "smooth" });
+    navigateTo("builder");
   };
 
   const toggleFavorite = (name: string) => {
@@ -461,7 +481,7 @@ function App() {
   };
 
   return (
-    <div className={ar ? "app rtl" : "app"} dir={ar ? "rtl" : "ltr"}>
+    <div className={ar ? "app rtl" : "app"} dir={ar ? "rtl" : "ltr"} data-page={activePage}>
       <header className="topbar">
         <a className="brand" href="#home">
           <span className="brand-mark"><Crown size={23} /></span>
@@ -523,22 +543,22 @@ function App() {
           {ar ? "القائمة الرئيسية" : "MAIN MENU"}
         </div>
 
-        <a className={`sidebar-link ${activeSection === "home" ? "active" : ""}`} href="#home">
+        <a className={`sidebar-link ${activePage === "home" ? "active" : ""}`} href="#home">
           <Crown size={18} />
           <span>{ar ? "الرئيسية" : "Dashboard"}</span>
         </a>
 
-        <a className={`sidebar-link ${activeSection === "decks" ? "active" : ""}`} href="#decks">
+        <a className={`sidebar-link ${activePage === "decks" ? "active" : ""}`} href="#decks">
           <Swords size={18} />
           <span>{ar ? "التشكيلات" : "Deck Library"}</span>
         </a>
 
-        <a className={`sidebar-link ${activeSection === "cards" ? "active" : ""}`} href="#cards">
+        <a className={`sidebar-link ${activePage === "cards" ? "active" : ""}`} href="#cards">
           <BookOpen size={18} />
           <span>{ar ? "مكتبة البطاقات" : "Card Library"}</span>
         </a>
 
-        <a className={`sidebar-link ${activeSection === "builder" ? "active" : ""}`} href="#builder">
+        <a className={`sidebar-link ${activePage === "builder" ? "active" : ""}`} href="#builder">
           <Plus size={18} />
           <span>{ar ? "منشئ التشكيلات" : "Deck Builder"}</span>
         </a>
@@ -547,17 +567,17 @@ function App() {
           {ar ? "أدوات اللاعب" : "PLAYER TOOLS"}
         </div>
 
-        <a className={`sidebar-link ${activeSection === "tools" ? "active" : ""}`} href="#tools">
+        <a className={`sidebar-link ${activePage === "tools" ? "active" : ""}`} href="#tools">
           <UserRound size={18} />
           <span>{ar ? "ملف اللاعب والمدرب" : "Player & AI Coach"}</span>
         </a>
 
-        <a className={`sidebar-link ${activeSection === "battle-analyzer" ? "active" : ""}`} href="#battle-analyzer">
+        <a className={`sidebar-link ${activePage === "battle-analyzer" ? "active" : ""}`} href="#battle-analyzer">
           <Trophy size={18} />
           <span>{ar ? "محلل المعارك" : "Battle Analyzer"}</span>
         </a>
 
-        <a className={`sidebar-link ${activeSection === "matchup-simulator" ? "active" : ""}`}href="#matchup-simulator">
+        <a className={`sidebar-link ${activePage === "matchup-simulator" ? "active" : ""}`}href="#matchup-simulator">
           <Swords size={18} />
           <span>{ar ? "محاكي المواجهات" : "Matchup Simulator"}</span>
         </a>
